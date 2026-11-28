@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="答錯嘅題，大部分唔係因為唔識，而係漏咗同一批工具：門檻、箭咀、睇唔到嘅主角、分母、回授、誘因、估大細、期望值、錨定。每件一條規則、一幅圖、跨學科例子。">
+<meta property="og:title" content="十二件思考工具">
+<meta property="og:description" content="答錯嘅題，大部分唔係因為唔識，而係漏咗同一批工具：門檻、箭咀、睇唔到嘅主角、分母、回授、誘因、估大細、期望值、錨定。每件一條規則、一幅圖、跨學科例子。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jpoon6d23.github.io/funplaywhatever/learn/thinking-tools.html">
+<meta property="og:image" content="https://jpoon6d23.github.io/funplaywhatever/img/og/thinking-tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="十二件思考工具">
+<meta property="og:site_name" content="玩笑但">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jpoon6d23.github.io/funplaywhatever/learn/thinking-tools.html">
+<title>十二件思考工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column of tool "spec sheets" — each tool = glyph + name + one-line rule + diagram + examples across fields + the question to ask */
+:root{
+  --bg:#0e1517; --surface:#152124; --surface-2:#1c2b2f; --line:#2b3d41;
+  --ink:#e8efed; --muted:#9fb1ae; --accent:#e8b04b; --teal:#5cc3ae; --coral:#e47d61; --blue:#86b7e8;
+  --accent-soft:rgba(232,176,75,.14); --teal-soft:rgba(92,195,174,.14); --coral-soft:rgba(228,125,97,.14);
+  --display:"LXGW WenKai TC","Kaiti TC","STKaiti",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f2f5f4; --surface:#ffffff; --surface-2:#e8eeed; --line:#cfdad8;
+  --ink:#152120; --muted:#4f6461; --accent:#9a600a; --teal:#1d7a68; --coral:#b2452a; --blue:#2b67a3;
+  --accent-soft:rgba(154,96,10,.10); --teal-soft:rgba(29,122,104,.10); --coral-soft:rgba(178,69,42,.10);
+  color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f2f5f4; --surface:#ffffff; --surface-2:#e8eeed; --line:#cfdad8;
+  --ink:#152120; --muted:#4f6461; --accent:#9a600a; --teal:#1d7a68; --coral:#b2452a; --blue:#2b67a3;
+  --accent-soft:rgba(154,96,10,.10); --teal-soft:rgba(29,122,104,.10); --coral-soft:rgba(178,69,42,.10);
+  color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,7vw,44px)}
+h2{font-size:clamp(22px,5vw,28px)}
+h3{font-size:19px}
+p{margin:0}
+.lede{color:var(--muted);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:13.5px;text-decoration:none;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.chips a:hover,.chips a:focus-visible{border-color:var(--accent);outline:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.check{counter-reset:c;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check li{counter-increment:c;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.check li::before{content:counter(c);font-family:var(--display);font-weight:700;color:var(--bg);background:var(--accent);border-radius:8px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
+.check b{font-weight:700}
+.check span{color:var(--muted);font-size:14.5px;display:block}
+.tool{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.tool-head{display:flex;gap:12px;align-items:center}
+.glyph{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.glyph svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rule{font-size:17px;font-weight:500}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.fig text{font-family:var(--body);font-size:13px;fill:var(--muted)}
+.fig .ink{fill:var(--ink)} .fig .acc{fill:var(--accent)} .fig .tl{fill:var(--teal)} .fig .cr{fill:var(--coral)}
+.ex{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ex li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:baseline}
+.tag{font-size:12px;letter-spacing:.04em;text-align:center;border-radius:6px;padding:1px 0;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.ask{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 45%,transparent);border-radius:12px;padding:10px 12px}
+.ask small,.trap small{display:block;font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700}
+.trap{background:var(--coral-soft);border:1px solid color-mix(in srgb,var(--coral) 40%,transparent);border-radius:12px;padding:10px 12px}
+.trap small{color:var(--coral)}
+.demo{display:flex;flex-direction:column;gap:8px}
+.demo label{font-size:14px;color:var(--muted)}
+.demo input[type=range]{width:100%;accent-color:var(--accent)}
+.readout{display:flex;flex-wrap:wrap;gap:8px 18px;font-variant-numeric:tabular-nums}
+.readout b{font-family:var(--display);font-size:24px;color:var(--accent);font-weight:700}
+.bar{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.same{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.same div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.same h3{font-size:16px;margin-bottom:4px;color:var(--accent)}
+.same p{font-size:14.5px;color:var(--muted)}
+.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.rows>div{padding:10px 14px;border-top:1px solid var(--line);display:grid;gap:2px;font-size:14.5px}
+.rows>div:first-child{border-top:0}
+.rows b{font-family:var(--display);font-weight:700;color:var(--accent);font-size:15.5px}
+.rows small{color:var(--muted);font-size:13.5px}
+@media (min-width:640px){.rows>div{grid-template-columns:200px 1fr;column-gap:16px}.rows>div small{grid-column:2}}
+.foot{font-size:13.5px;color:var(--muted)}
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.topbar{max-width:760px;margin:0 auto 8px}
+.site-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 0}
+.site-back:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="site-back" href="../#learn">← 玩笑但 · 學習</a></div>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:12px">
+  <h1>十二件思考工具</h1>
+  <p class="lede">做咗 15 輪、70 幾條題目，橫跨物理、化學、生物、經濟、心理、統計、法律、建築。答錯嘅位，大部分唔係因為唔識，而係漏咗同一批「工具」。以下 12 件工具，每件都有一條規則、一幅圖、唔同學科嘅例子，同埋答題前要問自己嘅一句。</p>
+  <nav class="chips" aria-label="跳去工具">
+    <a href="#threshold">門檻</a><a href="#direction">箭咀</a><a href="#actor">睇唔到嘅主角</a><a href="#denominator">分母</a><a href="#regression">運氣定實力</a><a href="#survivor">倖存者偏差</a><a href="#feedback">回授</a><a href="#crowd">個人 vs 大家</a><a href="#incentive">誘因</a><a href="#magnitude">估大細</a><a href="#ev">期望值</a><a href="#anchor">錨定</a>
+  </nav>
+</header>
+
+<section class="panel" aria-labelledby="ck">
+  <h2 id="ck">答題前，問自己 7 條</h2>
+  <ol class="check">
+    <li><div><b>有冇一條門檻線？</b><span>過咗條線，行為會唔會突然轉？</span></div></li>
+    <li><div><b>箭咀啱唔啱？</b><span>吸能量定放能量？數值變大定變細？</span></div></li>
+    <li><div><b>有冇睇唔到嘅主角？</b><span>畫成零件圖，邊件零件真係做緊嘢？</span></div></li>
+    <li><div><b>我講緊現象，定係原因？</b><span>「短啲就高啲」係現象；「波長短咗，頻率就高」先係原因。</span></div></li>
+    <li><div><b>仲有冇第二、第三個原因？每個夠唔夠大？</b><span>夠唔夠大，解釋到成個差距？</span></div></li>
+    <li><div><b>以前邊題同呢題係同一個機制？</b><span>但用一個新學嘅詞之前，先問：呢度真係嗰個機制？學識一把錘仔，唔好睇乜都似釘。</span></div></li>
+    <li><div><b>我嘅數字支唔支持我嘅結論？有冇反例打得爆？</b><span>搵一個例子嚟否定自己，打唔爆先好信。</span></div></li>
+  </ol>
+</section>
+
+<!-- 1 threshold -->
+<section class="tool" id="threshold" aria-labelledby="h-threshold">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M3 22H13V7H25"/><path d="M13 3V25" stroke-dasharray="2 3"/></svg></span><h2 id="h-threshold">門檻</h2></div>
+  <p class="rule">好多現象唔係慢慢變，而係過咗某條線，先突然發生。</p>
+  <div class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="一條線：未過門檻時冇反應，一過門檻就突然轉態">
+    <line x1="30" y1="120" x2="340" y2="120" stroke="var(--line)" stroke-width="1.5"/>
+    <path d="M30 112 H180 C190 112 192 40 205 40 H340" fill="none" stroke="var(--accent)" stroke-width="3"/>
+    <line x1="192" y1="20" x2="192" y2="120" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="196" y="18" class="cr">門檻（露點、沸點、設定點）</text>
+    <text x="40" y="100">未過線：乜都冇發生</text>
+    <text x="215" y="62" class="ink">一過線：突然轉態</text>
+    <text x="340" y="140" text-anchor="end">溫度／氣壓 →</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">物理</span><span>凍飲杯出水：杯邊空氣跌穿「露點」，水蒸氣先變返水。珠穆朗瑪峰氣壓低，條沸點線跌到大約 70°C。</span></li>
+    <li><span class="tag">化學</span><span>結冰要先有一粒夠大嘅「種子」，所以乾淨嘅水可以低過 0°C 都未結冰；Mentos 表面幾百萬個細坑都係種子，可樂嘅氣一下子全部衝出嚟。</span></li>
+    <li><span class="tag">生物</span><span>發燒：腦入面個體溫掣將「設定點」由 37°C 調高到 39°C，個身仲係 37°C，所以覺得凍、打冷震。</span></li>
+    <li><span class="tag">法律</span><span>刑事案要「排除合理懷疑」，民事案只要「大過 50%」：同一件事，兩條唔同高度嘅線。</span></li>
+    <li><span class="tag">交易</span><span>突破位：價格過咗條線，買賣行為即刻轉。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>呢度有冇一條線？過咗會變乜？邊個定呢條線？</div>
+  <div class="trap"><small>常見陷阱</small>用「流」同「平衡」解釋晒所有嘢。流解釋到方向，解釋唔到幾時開始、幾時停。另外，門檻唔一定係「越凍越勁」：麵包放雪櫃硬得最快，放冰格反而唔變硬，−20°C 嘅冰反而唔滑。</div>
+</section>
+
+<!-- 2 direction -->
+<section class="tool" id="direction" aria-labelledby="h-direction">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M9 24V5M4 10l5-5 5 5"/><path d="M19 4v19M14 18l5 5 5-5"/></svg></span><h2 id="h-direction">箭咀：吸定放</h2></div>
+  <p class="rule">變得更整齊，就放熱；變得更亂，就吸熱。</p>
+  <div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="水蒸氣、水、冰三層：向上變亂吸熱，向下變整齊放熱">
+    <g font-size="14">
+    <rect x="120" y="8" width="120" height="38" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="180" y="32" text-anchor="middle" class="ink">水蒸氣（最亂）</text>
+    <rect x="120" y="76" width="120" height="38" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="180" y="100" text-anchor="middle" class="ink">水</text>
+    <rect x="120" y="144" width="120" height="38" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="180" y="168" text-anchor="middle" class="ink">冰（最整齊）</text>
+    </g>
+    <g stroke-width="2.5" fill="none">
+    <path d="M135 74 V50" stroke="var(--coral)"/><path d="M129 56 l6 -7 l6 7" stroke="var(--coral)"/>
+    <path d="M225 50 V72" stroke="var(--teal)"/><path d="M219 66 l6 7 l6 -7" stroke="var(--teal)"/>
+    <path d="M135 142 V118" stroke="var(--coral)"/><path d="M129 124 l6 -7 l6 7" stroke="var(--coral)"/>
+    <path d="M225 118 V140" stroke="var(--teal)"/><path d="M219 134 l6 7 l6 -7" stroke="var(--teal)"/>
+    </g>
+    <text x="112" y="62" text-anchor="end" class="cr">蒸發：吸熱</text>
+    <text x="112" y="130" text-anchor="end" class="cr">融化：吸熱</text>
+    <text x="248" y="62" class="tl">凝結：放熱</text>
+    <text x="248" y="130" class="tl">結冰：放熱</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">日常</span><span>噴霧罐變凍：罐入面嘅液體沸騰變氣（變亂），由你隻手吸熱。</span></li>
+    <li><span class="tag">農業</span><span>果農成晚向果樹噴水：水結冰會放熱，將個果釘住喺 0°C。</span></li>
+    <li><span class="tag">物理</span><span>凍水一敲變冰沙：第一批結冰放出嘅熱，將其他水暖返去 0°C，所以只結到一半。</span></li>
+    <li><span class="tag">化學</span><span>路面灑鹽：鹽令水更亂，要更凍先結到冰；鹽水最低大約 −21°C。</span></li>
+    <li><span class="tag">光</span><span>煙花：電子跌返落低能階嗰下先放光。Wi-Fi：頻率越高，每粒光子能量越大（E = hf），唔係越細力。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>呢一步係吸定放？數值變大定變細？可唔可以用雪櫃、熱水煲呢類日常嘢反證？</div>
+  <div class="trap"><small>常見陷阱</small>記得個過程，但冇鎖死個箭咀。例如「罐變凍 = 散熱俾環境」，其實係罐由環境吸熱。</div>
+</section>
+
+<!-- 3 hidden actor -->
+<section class="tool" id="actor" aria-labelledby="h-actor">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="7"/><path d="M17 17l7 7"/></svg></span><h2 id="h-actor">睇唔到嘅主角</h2></div>
+  <p class="rule">答案好多時唔喺你睇到嗰層，而喺下面一件睇唔到、但真係做緊嘢嘅「零件」。</p>
+  <div class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="上面係睇到嘅現象，下面係睇唔到嘅主角">
+    <rect x="20" y="12" width="320" height="44" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+    <text x="180" y="39" text-anchor="middle" class="ink">睇到：麵包變硬、耳痛、香蕉熟咗</text>
+    <path d="M180 60 V84" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="20" y="88" width="320" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="6 4"/>
+    <text x="180" y="113" text-anchor="middle" class="acc">睇唔到：澱粉重新結晶、耳咽管、乙烯</text>
+    <text x="180" y="135" text-anchor="middle">真正做嘢嘅零件</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">生物</span><span>魚缸：真正處理魚屎嘅係濾水器入面嘅細菌；清道夫唔食屎。</span></li>
+    <li><span class="tag">物理</span><span>冇雲嘅夜晚特別凍：地面成晚射出紅外線，冇雲就散晒去太空。滑雪曬傷：UV，唔係熱。</span></li>
+    <li><span class="tag">身體</span><span>食辣：辣椒素黐住口入面嘅熱感受器，個腦以為燒緊。雪糕頭痛：上顎血管同三叉神經。老花：晶體硬咗，變唔到圓。</span></li>
+    <li><span class="tag">天文</span><span>月亮永遠同一面：地球嘅潮汐拉力好似一個掣，將月亮自轉拉慢到同公轉一樣快。</span></li>
+    <li><span class="tag">電器</span><span>修電器唔可以淨係講「電有問題」，要講到係邊粒零件，例如「開關管 Q3 短路」。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>如果將呢件事畫成零件圖，有邊幾件零件？邊件真係做緊嘢？</div>
+  <div class="trap"><small>常見陷阱</small>用「分子郁」、「壓力平衡」呢類大原則解釋，大方向冇錯，但講唔出係邊件零件。</div>
+</section>
+
+<!-- 4 denominator -->
+<section class="tool" id="denominator" aria-labelledby="h-den">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="6" r="2.5"/><path d="M4 14H24"/><circle cx="8" cy="21" r="2.5"/><circle cx="14" cy="21" r="2.5"/><circle cx="20" cy="21" r="2.5"/></svg></span><h2 id="h-den">分母：數啱嘢</h2></div>
+  <p class="rule">比較之前先問「每乜嘢」。數錯單位，答案可以差好遠。</p>
+  <div class="fig demo" aria-labelledby="bd-l">
+    <label for="bd" id="bd-l">生日問題：房入面有幾多人？</label>
+    <input type="range" id="bd" min="2" max="70" step="1" value="23">
+    <div class="readout"><span><b id="bd-n">23</b> 人</span><span><b id="bd-pairs">253</b> 對</span><span>有兩個人同日生：<b id="bd-p">50.7%</b></span></div>
+    <div class="bar" aria-hidden="true"><i id="bd-bar"></i></div>
+    <p style="font-size:14px;color:var(--muted)">直覺會數「人」：23 ÷ 365 ≈ 6%。但任何兩個人撞都算，所以要數「對」：23 × 22 ÷ 2 = 253 對。</p>
+  </div>
+  <ul class="ex">
+    <li><span class="tag">交通</span><span>飛機按每公里計最安全；但按每程計（英國舊數據），一程飛機嘅死亡率高過一程私家車，因為風險集中喺起飛同降落。</span></li>
+    <li><span class="tag">統計</span><span>「大部分車禍喺屋企附近」：因為大部分車程本身就喺屋企附近。要計「撞車次數 ÷ 揸咗幾多英里」。</span></li>
+    <li><span class="tag">醫療</span><span>大醫院死亡率高，可能只係因為收晒最危重嘅病人；要分開普通病同重症比較（辛普森悖論）。</span></li>
+    <li><span class="tag">電子</span><span>尿袋 10000mAh 同手機 2438mAh 唔可以直接比，要乘埋電壓變做 Wh（能量）。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>分母係乜？我數緊「人」，定應該數「對」、「程」、「公里」？</div>
+</section>
+
+<!-- 5 regression -->
+<section class="tool" id="regression" aria-labelledby="h-reg">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M3 14H25"/><circle cx="7" cy="6" r="1.8"/><circle cx="12" cy="22" r="1.8"/><circle cx="18" cy="11" r="1.8"/><circle cx="23" cy="17" r="1.8"/></svg></span><h2 id="h-reg">運氣定實力</h2></div>
+  <p class="rule">結果 = 實力 + 運氣。最極端嗰次之後，通常會自然返去平均（均值回歸）。要證明有效，要有對照組，最好抽籤分組。</p>
+  <div class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="十季成績圍住平均線上落，最差一季之後自然回升">
+    <line x1="20" y1="70" x2="340" y2="70" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="24" y="62" class="tl">平均實力</text>
+    <g fill="var(--muted)">
+      <circle cx="40" cy="60" r="5"/><circle cx="70" cy="82" r="5"/><circle cx="100" cy="55" r="5"/><circle cx="130" cy="76" r="5"/><circle cx="160" cy="64" r="5"/><circle cx="190" cy="88" r="5"/><circle cx="220" cy="58" r="5"/><circle cx="250" cy="72" r="5"/>
+    </g>
+    <circle cx="280" cy="128" r="6" fill="var(--coral)"/><text x="268" y="152" class="cr" text-anchor="middle">最差一季：炒教練</text>
+    <circle cx="315" cy="76" r="6" fill="var(--accent)"/><text x="315" y="100" class="acc" text-anchor="middle">下一季</text>
+    <path d="M286 122 Q305 100 312 84" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="180" y="20" text-anchor="middle" class="ink">唔換教練，都大概會咁回升</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">體育</span><span>最差一季之後換教練，第二季好返：可能只係運氣回復正常。</span></li>
+    <li><span class="tag">醫學</span><span>安慰劑：人通常最辛苦嗰陣先去睇醫生，之後點都會好返啲；加上自然痊癒、想講好說話。所以試藥要隨機分組、雙盲。</span></li>
+    <li><span class="tag">營養</span><span>「食早餐嘅人瘦啲」：佢哋可能有其他健康習慣（干擾因素）。抽籤分組嘅研究搵唔到食早餐有助減肥。</span></li>
+    <li><span class="tag">交易</span><span>最差嗰個月之後改咗系統，下個月好返，唔代表改得啱。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>如果乜都唔做，會唔會一樣好返？有冇一班冇改變嘅人做比較？</div>
+</section>
+
+<!-- 6 survivorship -->
+<section class="tool" id="survivor" aria-labelledby="h-sur">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 3v22M4 14h20M8 22h12"/><circle cx="7" cy="12" r="1" /><circle cx="21" cy="15" r="1"/></svg></span><h2 id="h-sur">倖存者偏差</h2></div>
+  <p class="rule">你見到嘅樣本，已經俾人篩選過；冇機會出現喺你面前嗰批，先係答案。</p>
+  <div class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="飛得返嚟嘅戰機，機翼同機身好多彈孔，引擎冇">
+    <path d="M180 20 L190 60 L330 95 L330 110 L192 98 L188 140 L215 155 L215 162 L180 156 L145 162 L145 155 L172 140 L168 98 L30 110 L30 95 L170 60 Z" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+    <circle cx="110" cy="92" r="9" fill="none" stroke="var(--teal)" stroke-width="2"/><circle cx="250" cy="92" r="9" fill="none" stroke="var(--teal)" stroke-width="2"/>
+    <g fill="var(--coral)"><circle cx="60" cy="100" r="3"/><circle cx="80" cy="96" r="3"/><circle cx="140" cy="84" r="3"/><circle cx="290" cy="100" r="3"/><circle cx="305" cy="98" r="3"/><circle cx="220" cy="84" r="3"/><circle cx="180" cy="112" r="3"/><circle cx="176" cy="128" r="3"/><circle cx="185" cy="72" r="3"/><circle cx="195" cy="150" r="3"/></g>
+    <text x="110" y="128" text-anchor="middle" class="tl">引擎：冇孔</text><text x="252" y="128" text-anchor="middle" class="tl">引擎：冇孔</text>
+    <text x="180" y="14" text-anchor="middle" class="ink">紅點 = 飛返嚟嘅戰機上面嘅彈孔</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">二戰</span><span>引擎中彈嘅戰機飛唔返嚟，所以應該加裝甲喺「冇乜彈孔」嘅引擎。</span></li>
+    <li><span class="tag">交易</span><span>用今日嘅指數成分股回測：已經執笠、被踢走嘅公司唔見咗，結果會好睇得太過分。</span></li>
+    <li><span class="tag">廣告</span><span>「9 成用家話好」：唔鍾意嘅早就走咗，淨低仲繼續買嘅人先會答。</span></li>
+    <li><span class="tag">醫療</span><span>私家醫院將病危病人轉去公立醫院，自己嘅死亡率就好睇啲。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>邊啲樣本根本冇機會出現喺我面前？</div>
+</section>
+
+<!-- 7 feedback -->
+<section class="tool" id="feedback" aria-labelledby="h-fb">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M22 9A9 9 0 1 0 23 17"/><path d="M23 4v6h-6"/></svg></span><h2 id="h-fb">回授：正定負</h2></div>
+  <p class="rule">負回授令系統穩落嚟：偏離咗就拉返轉頭。正回授令系統越轉越快：變多咗就再變多。</p>
+  <div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="左邊負回授拉返中間，右邊正回授越轉越快">
+    <text x="90" y="18" text-anchor="middle" class="tl">負回授：穩</text>
+    <circle cx="90" cy="90" r="50" fill="none" stroke="var(--teal)" stroke-width="2"/>
+    <text x="90" y="62" text-anchor="middle" class="ink">太熱</text><text x="90" y="96" text-anchor="middle" class="ink">→ 熄火</text><text x="90" y="128" text-anchor="middle" class="ink">→ 凍返</text>
+    <path d="M126 55 l10 -2 l-2 10" fill="none" stroke="var(--teal)" stroke-width="2"/>
+    <text x="270" y="18" text-anchor="middle" class="cr">正回授：越轉越快</text>
+    <path d="M270 90 m0 -12 a12 12 0 1 1 -12 12 a26 26 0 1 1 26 26 a42 42 0 1 1 -42 -42" fill="none" stroke="var(--coral)" stroke-width="2"/>
+    <text x="270" y="192" text-anchor="middle">估貴 → 快啲使 → 更貴</text><text x="90" y="192" text-anchor="middle">偏離 → 拉返轉頭</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">負</span><span>熱水煲到溫度就斷電；電源入面嘅 TL431 比較輸出同 2.5V；體溫掣；踩單車側咗就扭軚；魚缸硝酸鹽積高就換水。</span></li>
+    <li><span class="tag">正</span><span>乙烯：越熟越放乙烯，越放越熟。惡性通脹：估聽日更貴，一出糧即刻使，物價升得更快。銀行擠提：越多人攞錢，越多人驚。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>呢個系統偏離咗之後，會自己拉返轉頭，定會越轉越快？</div>
+</section>
+
+<!-- 8 crowd -->
+<section class="tool" id="crowd" aria-labelledby="h-crowd">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="8" cy="10" r="3"/><circle cx="20" cy="10" r="3"/><circle cx="14" cy="8" r="3"/><path d="M3 23c1-5 4-7 5-7s4 2 5 7M15 23c1-5 4-7 5-7s4 2 5 7"/></svg></span><h2 id="h-crowd">個人最好 ≠ 大家最好</h2></div>
+  <p class="rule">每個人都做對自己最好嘅決定，加埋可能係對大家最差嘅結果。</p>
+  <div class="fig demo">
+    <p style="font-size:14px;color:var(--muted)">Braess 悖論：4,000 架車由起點去終點。斜嗰兩段每架車要用「車數 ÷ 100」分鐘，直嗰兩段固定 45 分鐘。</p>
+    <svg viewBox="0 0 360 180" role="img" aria-label="起點去終點有兩條路線，中間可以加一條零分鐘嘅新路">
+      <circle cx="40" cy="90" r="18" fill="var(--surface-2)" stroke="var(--line)"/><text x="40" y="95" text-anchor="middle" class="ink">起點</text>
+      <circle cx="320" cy="90" r="18" fill="var(--surface-2)" stroke="var(--line)"/><text x="320" y="95" text-anchor="middle" class="ink">終點</text>
+      <circle cx="180" cy="26" r="13" fill="var(--surface-2)" stroke="var(--line)"/><text x="180" y="31" text-anchor="middle" class="ink">A</text>
+      <circle cx="180" cy="154" r="13" fill="var(--surface-2)" stroke="var(--line)"/><text x="180" y="159" text-anchor="middle" class="ink">B</text>
+      <line x1="56" y1="80" x2="167" y2="32" stroke="var(--coral)" stroke-width="2.5"/><text x="96" y="46" class="cr">車數÷100</text>
+      <line x1="193" y1="32" x2="304" y2="80" stroke="var(--teal)" stroke-width="2.5"/><text x="262" y="46" class="tl">45 分鐘</text>
+      <line x1="56" y1="100" x2="167" y2="148" stroke="var(--teal)" stroke-width="2.5"/><text x="70" y="146" class="tl">45 分鐘</text>
+      <line x1="193" y1="148" x2="304" y2="100" stroke="var(--coral)" stroke-width="2.5"/><text x="252" y="146" class="cr">車數÷100</text>
+      <line id="br-road" x1="180" y1="40" x2="180" y2="140" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 4" opacity="0.15"/>
+      <text id="br-lbl" x="188" y="94" class="acc" opacity="0.15">新路 0 分鐘</text>
+    </svg>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="br-btn" type="button" aria-pressed="false">開新路</button></div>
+    <div class="readout"><span>每架車要用 <b id="br-t">65</b> 分鐘</span></div>
+    <p id="br-why" style="font-size:14px;color:var(--muted)">未有新路：兩條路線一樣快，各行 2,000 架。2,000 ÷ 100 + 45 = 65 分鐘。</p>
+  </div>
+  <ul class="ex">
+    <li><span class="tag">經濟</span><span>兩間油站擺埋一齊喺中間：每間都想搶多啲客，最後孭住企（Hotelling 定律）。政黨都會逐漸靠向中間。</span></li>
+    <li><span class="tag">交通</span><span>起多條路，人人都湧去，結果全城更塞；有城市拆咗路，交通反而順咗。</span></li>
+    <li><span class="tag">心理</span><span>旁觀者效應：人越多，每個人越覺得「應該有人會幫」。要幫手就指住一個人：「你，著紅衫嗰位，打 999」。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>如果個個都咁諗，最後會點？</div>
+</section>
+
+<!-- 9 incentive -->
+<section class="tool" id="incentive" aria-labelledby="h-inc">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 8v12M10.5 11.5c0-2 7-2 7 0s-7 1-7 4 7 2 7 0"/></svg></span><h2 id="h-inc">誘因：獎乜就得乜</h2></div>
+  <p class="rule">獎勵一個數字，人就會去搞嗰個數字，而唔係去達成你真正嘅目標。</p>
+  <div class="fig"><svg viewBox="0 0 360 120" role="img" aria-label="出錢收死蛇，人養蛇攞錢，取消獎金後放晒蛇，蛇多過以前">
+    <g font-size="13.5" text-anchor="middle">
+    <rect x="6" y="30" width="78" height="52" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="45" y="52" class="ink">出錢收</text><text x="45" y="70" class="ink">死蛇</text>
+    <rect x="96" y="30" width="78" height="52" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="135" y="52" class="ink">有人</text><text x="135" y="70" class="ink">養蛇</text>
+    <rect x="186" y="30" width="78" height="52" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="225" y="52" class="ink">取消</text><text x="225" y="70" class="ink">獎金</text>
+    <rect x="276" y="30" width="78" height="52" rx="10" fill="var(--coral-soft)" stroke="var(--coral)"/><text x="315" y="52" class="cr">放晒出嚟</text><text x="315" y="70" class="cr">蛇更多</text>
+    </g>
+    <g stroke="var(--muted)" stroke-width="1.5"><path d="M86 56h8"/><path d="M176 56h8"/><path d="M266 56h8"/></g>
+    <text x="180" y="108" text-anchor="middle">眼鏡蛇效應</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">歷史</span><span>河內出錢收老鼠尾：有人剪咗條尾就放返老鼠走，等佢繼續生。</span></li>
+    <li><span class="tag">生意</span><span>健身室年費平：佢靠嘅係好多會員俾錢但唔去。</span></li>
+    <li><span class="tag">市場</span><span>飛價定得低過市價，黃牛就有差價食；加價會趕走黃牛，但主辦方驚粉絲鬧。</span></li>
+    <li><span class="tag">工作</span><span>用短期盈利計花紅，人就會為咗嗰個數字冒隱藏嘅風險。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>呢個制度獎勵緊乜嘢數字？如果我想「搞」個數字，我會點做？</div>
+</section>
+
+<!-- 10 magnitude -->
+<section class="tool" id="magnitude" aria-labelledby="h-mag">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M3 20H25"/><path d="M5 20v-4M9 20v-7M13 20v-10M17 20v-13M21 20v-16"/></svg></span><h2 id="h-mag">估大細</h2></div>
+  <p class="rule">唔使準確，估到差幾多倍就夠。記住幾個「錨」，用 W（每秒幾多焦耳）做把尺。</p>
+  <div class="fig demo">
+    <label for="fold">一張 A4 紙 0.1 mm 厚，對摺幾多次？</label>
+    <input type="range" id="fold" min="0" max="52" step="1" value="42">
+    <div class="readout"><span><b id="fold-n">42</b> 次</span><span>厚度：<b id="fold-h">44 萬 km</b></span></div>
+    <p id="fold-a" style="font-size:14px;color:var(--muted)">已經超過去月球（38 萬 km）。</p>
+    <p style="font-size:14px;color:var(--muted)">2 嘅 10 次方 ≈ 1,000。42 唔可以當 40 計：少摺 2 次，就少咗 2 × 2 = 4 倍。</p>
+  </div>
+  <div class="rows" role="list" aria-label="估算用嘅錨">
+    <div role="listitem"><b>一個人</b><span>100 W</span><small>一日食 2,000 kcal，平均每秒用 100 焦耳</small></div>
+    <div role="listitem"><b>熱水煲</b><span>3,000 W</span></div>
+    <div role="listitem"><b>晴天正午太陽</b><span>每平方米 1,000 W</span></div>
+    <div role="listitem"><b>一個英國人用嘅所有能源</b><span>大約 3,000 W</span><small>即係日日開住一個熱水煲</small></div>
+    <div role="listitem"><b>全人類用嘅能源</b><span>地球吸收太陽能嘅 6,000 分之一</span></div>
+    <div role="listitem"><b>一日嘅食物</b><span>大約等於沖一次熱水涼</span><small>60 L 水，由 10°C 加熱到 40°C</small></div>
+  </div>
+  <div class="ask"><small>問自己</small>呢個原因夠唔夠大，解釋到成個差距？例如工業散熱，大約只係英國冬天大西洋放熱嘅 100 分之一，解釋唔到曼城同加拿大 20°C 嘅差距。</div>
+  <div class="trap"><small>常見陷阱</small>列一大堆可能原因，但冇檢查每個有幾大，於是將細嘅同大嘅排喺一齊。</div>
+</section>
+
+<!-- 11 EV -->
+<section class="tool" id="ev" aria-labelledby="h-ev">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 4v20"/></svg></span><h2 id="h-ev">期望值：做一次定做好多次</h2></div>
+  <p class="rule">期望值 = 每個結果 × 佢嘅機會，再加埋。做一次睇風險，做好多次睇期望值。</p>
+  <div class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="直接攞 50 鎊，對比擲銀仔一半機會 120 鎊，期望值 60 鎊">
+    <text x="20" y="31" class="ink">A：直接攞</text>
+    <rect x="118" y="17" width="75" height="20" rx="5" fill="var(--teal)"/><text x="200" y="32" class="tl">£50</text>
+    <text x="20" y="71" class="ink">B：公（50%）</text>
+    <rect x="118" y="57" width="180" height="20" rx="5" fill="var(--accent)"/><text x="305" y="72" class="acc">£120</text>
+    <text x="20" y="105" class="ink">B：字（50%）</text>
+    <rect x="118" y="91" width="3" height="20" rx="1.5" fill="var(--muted)"/><text x="128" y="106">£0</text>
+    <text x="20" y="145" class="ink">B 嘅期望值 = 0.5 × 120 + 0.5 × 0 = £60</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">決策</span><span>只做一次，揀 A 合理；但如果人生有好多個咁嘅細決定，次次揀穩陣，加埋就蝕。</span></li>
+    <li><span class="tag">交易</span><span>Trend following：一單單贏面唔高，單獨睇似擲銀仔，但期望值正，所以照做好多次。</span></li>
+    <li><span class="tag">機率</span><span>三道門：主持人知道車喺邊，刪走一隻山羊。唔轉 1/3，轉 2/3。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>我會做一次定做好多次？我嘅數字支唔支持我嘅結論？</div>
+  <div class="trap"><small>常見陷阱</small>計出「轉咗之後機會變 1/2」，但仍然話要轉：如果兩道門都係 1/2，轉同唔轉根本冇分別。</div>
+</section>
+
+<!-- 12 anchor -->
+<section class="tool" id="anchor" aria-labelledby="h-anc">
+  <div class="tool-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="5" r="2.5"/><path d="M14 7.5V24M8 12h12M5 17c1 5 5 7 9 7s8-2 9-7"/></svg></span><h2 id="h-anc">錨定</h2></div>
+  <p class="rule">第一個見到嘅數字，會變成之後所有比較嘅基準。</p>
+  <div class="fig"><svg viewBox="0 0 360 130" role="img" aria-label="先見到 120 鎊牛扒，之後 40 鎊就覺得抵">
+    <rect x="20" y="20" width="300" height="20" rx="5" fill="var(--coral)"/><text x="20" y="58" class="cr">先見：£120 牛扒（冇人叫）</text>
+    <rect x="20" y="76" width="100" height="20" rx="5" fill="var(--teal)"/><text x="20" y="114" class="tl">再見：£40 牛扒，「好似幾抵」</text>
+  </svg></div>
+  <ul class="ex">
+    <li><span class="tag">樓市</span><span>經紀先帶你睇一間又殘又貴嘅單位，再帶你睇佢想賣嗰間。</span></li>
+    <li><span class="tag">定價</span><span>兩個 plan，一個貴到離譜，令另一個睇落好合理；人亦會避開兩頭，揀中間。</span></li>
+    <li><span class="tag">交易</span><span>錨定喺自己買入價、或者之前嘅高位，唔肯止蝕。</span></li>
+  </ul>
+  <div class="ask"><small>問自己</small>睇之前，我有冇先定好自己嘅比較基準（例如附近成交價、每平方呎價）？</div>
+  <div class="trap"><small>常見陷阱</small>學識一個新詞，就周圍用。黃牛炒飛講嘅係稀缺、熱度同公平，唔係錨定。</div>
+</section>
+
+<section class="panel" aria-labelledby="same">
+  <h2 id="same">同一個機制，唔同嘅外衣</h2>
+  <p class="lede">呢啲題目表面上完全唔同，但係底下係同一件事。答新題目之前，諗吓佢似邊一組。</p>
+  <div class="same">
+    <div><h3>要有種子</h3><p>凍水一敲變冰沙、Mentos 可樂、雲要靠空氣入面嘅塵先形成水點。</p></div>
+    <div><h3>透明嘢堆埋變白</h3><p>雪係一堆透明冰晶、北極熊係一堆透明毛、鹽、糖、雲、泡沫。</p></div>
+    <div><h3>個腦被訊號呃</h3><p>食辣覺得燒、雪糕頭痛搞錯位置、安慰劑、發燒覺得凍。</p></div>
+    <div><h3>水要好多能量先變溫</h3><p>沙灘沙熱水凍、曼城冬天暖過同緯度嘅加拿大、一日食物只夠沖一次涼。</p></div>
+    <div><h3>唔係越凍越勁</h3><p>麵包放雪櫃硬得最快，放冰格反而差唔多唔變硬；−2°C 嘅冰好滑，−20°C 嘅冰反而唔滑。</p></div>
+    <div><h3>承諾多過一次服務得到</h3><p>銀行、健身室、航空公司超賣機位、保險：靠唔會人人同時出現。</p></div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="eq">
+  <h2 id="eq">六條到處都用到嘅式</h2>
+  <div class="rows" role="list" aria-label="六條式">
+    <div role="listitem"><b>W = V × A</b><span>功率 = 電壓 × 電流</span><small>用喺：叉電器、尿袋</small></div>
+    <div role="listitem"><b>損耗 = I² × R</b><span>電線發熱跟住電流嘅平方走</span><small>用喺：高壓輸電，電壓大 10 倍，電流細 10 倍，損耗細 100 倍</small></div>
+    <div role="listitem"><b>f = v ÷ λ</b><span>頻率 = 速度 ÷ 波長</span><small>用喺：Wi-Fi 同 FM 穿牆、結他弦、聲音</small></div>
+    <div role="listitem"><b>強度 ∝ 1 ÷ r²</b><span>距離大 10 倍，強度細 100 倍</span><small>用喺：手機訊號、光、輻射</small></div>
+    <div role="listitem"><b>Q = m × c × ΔT</b><span>熱量 = 質量 × 比熱 × 溫差</span><small>用喺：沖涼、沙灘、海洋氣候</small></div>
+    <div role="listitem"><b>期望值 = Σ 結果 × 機會</b><span>每個結果乘佢嘅機會，再加埋</span><small>用喺：擲銀仔、交易、保險</small></div>
+  </div>
+</section>
+
+<p class="foot">整理自 2026 年 11 月嘅 15 輪問答，題目橫跨物理、化學、生物、天文、經濟、心理、統計、法律、建築、語言學。</p>
+</div>
+
+<script>
+(function(){
+  // birthday
+  var bd=document.getElementById('bd');
+  function birthday(){
+    var n=+bd.value, q=1;
+    for(var k=0;k<n;k++) q*= (365-k)/365;
+    var p=(1-q)*100;
+    document.getElementById('bd-n').textContent=n;
+    document.getElementById('bd-pairs').textContent=(n*(n-1)/2).toLocaleString('en-GB');
+    document.getElementById('bd-p').textContent=(p>=99.95?'99.9':p.toFixed(1))+'%';
+    document.getElementById('bd-bar').style.width=p.toFixed(1)+'%';
+  }
+  bd.addEventListener('input',birthday); birthday();
+
+  // folding
+  var fold=document.getElementById('fold');
+  var anchors=[[0.02,'一本書（2 cm）'],[1.7,'一個人（1.7 m）'],[100,'一座 30 層大廈（100 m）'],[8849,'珠穆朗瑪峰（8.8 km）'],[400000,'國際太空站嘅高度（400 km）'],[384400000,'去月球（38 萬 km）'],[149600000000,'去太陽（1.5 億 km）']];
+  function fmt(m){
+    if(m<0.01) return (m*1000).toFixed(m<0.001?2:1)+' mm';
+    if(m<1) return (m*100).toFixed(1)+' cm';
+    if(m<1000) return (m<10?m.toFixed(1):Math.round(m))+' m';
+    var km=m/1000;
+    if(km<10000) return Math.round(km).toLocaleString('en-GB')+' km';
+    if(km<100000000) return (km/10000).toFixed(km<100000?1:0)+' 萬 km';
+    return (km/100000000).toFixed(1)+' 億 km';
+  }
+  function folding(){
+    var n=+fold.value, m=0.0001*Math.pow(2,n);
+    document.getElementById('fold-n').textContent=n;
+    document.getElementById('fold-h').textContent=fmt(m);
+    var passed=null; for(var i=0;i<anchors.length;i++){ if(m>=anchors[i][0]) passed=anchors[i][1]; }
+    document.getElementById('fold-a').textContent=passed?('已經超過'+passed+'。'):'仲未夠一本書咁厚。';
+  }
+  fold.addEventListener('input',folding); folding();
+
+  // braess
+  var btn=document.getElementById('br-btn'), on=false;
+  btn.addEventListener('click',function(){
+    on=!on; btn.setAttribute('aria-pressed',String(on)); btn.textContent=on?'拆返條新路':'開新路';
+    document.getElementById('br-road').setAttribute('opacity',on?'1':'0.15');
+    document.getElementById('br-lbl').setAttribute('opacity',on?'1':'0.15');
+    document.getElementById('br-t').textContent=on?'80':'65';
+    document.getElementById('br-why').textContent=on
+      ?'開咗新路：每個司機自己計，「起點 → A → B → 終點」最快，於是 4,000 架全部咁行。4,000 ÷ 100 + 0 + 4,000 ÷ 100 = 80 分鐘。人人慢咗 15 分鐘，但冇人改路會快啲。'
+      :'未有新路：兩條路線一樣快，各行 2,000 架。2,000 ÷ 100 + 45 = 65 分鐘。';
+  });
+})();
+</script>
+<div data-fpw-sub></div>
+<script src="../sub.js" defer></script>
+</body>
+</html>
