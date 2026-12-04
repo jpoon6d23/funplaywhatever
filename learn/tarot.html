@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="塔羅 78 張當鏡用：抽牌、先寫低第一個諗法、再睇正位逆位關鍵詞。用嚟 review 自己，唔係用嚟預測。">
+<meta property="og:title" content="塔羅 78 張：當鏡用">
+<meta property="og:description" content="塔羅 78 張當鏡用：抽牌、先寫低第一個諗法、再睇正位逆位關鍵詞。用嚟 review 自己，唔係用嚟預測。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jpoon6d23.github.io/funplaywhatever/learn/tarot.html">
+<meta property="og:image" content="https://jpoon6d23.github.io/funplaywhatever/img/og/tarot.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="塔羅 78 張：當鏡用">
+<meta property="og:site_name" content="玩笑但">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jpoon6d23.github.io/funplaywhatever/learn/tarot.html">
+<title>塔羅 78 張：當鏡用</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, honest, a little playful; a self-review tool, not a fortune booth
+   IDEA: a reading cloth on a night table, cards dealt face up in a row
+   PICTURE: the live spread itself, cream card faces with simple suit glyphs
+   COLOUR and TYPE: violet-black cloth, cream card faces, one sharp red; Noto Serif TC titles, Noto Sans TC body
+   LAYOUT: title, then the spread and its notes, then how-to, all 78 cards, sources */
+:root{color-scheme:dark;--bg:#16111d;--panel:#211a2b;--line:#3a3048;--ink:#efe9f4;--muted:#b4a9c3;--face:#f6f0e4;--faceink:#1d1724;--red:#e0574a;--blue:#8fc1e3}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(22px,3vw,28px);margin-bottom:14px}h3{font-size:18px}
+.lead{color:var(--muted);margin:10px 0 0;max-width:62ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--face);color:var(--faceink);border-color:var(--face)}
+.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
+label.tg{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;color:var(--muted)}
+label.tg input{width:20px;height:20px;accent-color:var(--red)}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,160px));gap:clamp(8px,2vw,22px);justify-content:center;padding:clamp(18px,3vw,34px);background:radial-gradient(120% 90% at 50% 0%,#2b2138,#1b1524);border:1px solid var(--line);border-radius:18px}
+.slot{margin:0;text-align:center}
+.card{aspect-ratio:7/12;border-radius:10px;background:var(--face);color:var(--faceink);padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.08)}
+.face{height:100%;border:1.5px solid var(--faceink);border-radius:6px;display:grid;grid-template-rows:auto 1fr auto auto;align-items:center;justify-items:center;padding:6px 4px;transition:transform .4s}
+.card.rev .face{transform:rotate(180deg)}
+.face .n{font-family:"Noto Serif TC",serif;font-size:14px}
+.face svg{width:62%;max-height:100%;color:var(--s)}
+.face .nm{font-family:"Noto Serif TC",serif;font-size:clamp(13px,2.6vw,17px);line-height:1.2}
+.face .en{font-size:11px;opacity:.7;line-height:1.2;text-align:center}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+figcaption b{color:var(--ink);font-weight:500}
+@media (prefers-reduced-motion:no-preference){.card{animation:deal .45s ease both}.slot:nth-child(2) .card{animation-delay:.08s}.slot:nth-child(3) .card{animation-delay:.16s}@keyframes deal{from{opacity:0;transform:translateY(14px) rotateY(70deg)}to{opacity:1;transform:none}}}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.note .q{color:var(--muted);margin:6px 0 10px}
+textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink);background:#1a1422;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+details{margin-top:10px}summary{cursor:pointer;color:var(--blue);min-height:32px}
+.kw{margin:6px 0 0;font-size:15px}.kw.dim{opacity:.55}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;background:#3a2a3f;color:#f3c9c4;margin-right:6px}
+.small{font-size:13px;color:var(--muted)}
+#copied{min-height:20px}
+#fallback{display:none;width:100%;margin-top:10px;min-height:140px}
+ol.steps{margin:0;padding-left:1.3em;max-width:70ch}ol.steps li{margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.item svg{width:40px;height:60px;color:var(--s);background:var(--face);border-radius:6px;padding:4px}
+.item h3{font-size:16px}.item .en{color:var(--muted);font-size:13px;font-family:"Noto Sans TC",sans-serif;font-weight:400}
+.item p{margin:4px 0 0;font-size:14px}
+.src{display:grid;gap:10px;max-width:780px}
+.src a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.src li{margin-bottom:8px}
+footer{color:var(--muted);font-size:13px}
+@media(max-width:600px){.row{padding:14px;gap:8px}.face .en{display:none}}
+.topbar{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px) 0}.site-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 0}.site-back:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="site-back" href="fate-toolbox.html#bu">← 算命占卦風水工具箱</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="g-M" viewBox="0 0 40 60"><circle cx="20" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 14v4M20 42v4M4 30h4M32 30h4M8.7 18.7l2.8 2.8M28.5 38.5l2.8 2.8M8.7 41.3l2.8-2.8M28.5 21.5l2.8-2.8"/></g></symbol>
+<symbol id="g-w" viewBox="0 0 40 60"><path d="M20 8v44" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="15" cy="18" rx="4" ry="2" transform="rotate(-30 15 18)"/><ellipse cx="25" cy="27" rx="4" ry="2" transform="rotate(30 25 27)"/><ellipse cx="15" cy="36" rx="4" ry="2" transform="rotate(-30 15 36)"/></g></symbol>
+<symbol id="g-c" viewBox="0 0 40 60"><path d="M10 14h20c0 13-5 18-10 19-5-1-10-6-10-19z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 33v12" stroke="currentColor" stroke-width="2.5"/><ellipse cx="20" cy="47" rx="8" ry="2.5" fill="currentColor"/></symbol>
+<symbol id="g-s" viewBox="0 0 40 60"><path d="M20 6l3 6v28h-6V12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="11" y="40" width="18" height="3" rx="1" fill="currentColor"/><rect x="18.5" y="43" width="3" height="9" fill="currentColor"/><circle cx="20" cy="54" r="2.5" fill="currentColor"/></symbol>
+<symbol id="g-p" viewBox="0 0 40 60"><circle cx="20" cy="30" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><polygon points="20,20 25.88,38.09 10.49,26.91 29.51,26.91 14.12,38.09" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<section class="band">
+<h1>塔羅 78 張：當鏡用</h1>
+<p class="lead">抽牌，先寫低第一個諗法，再睇意思。用嚟 review 自己，唔係用嚟預測。</p>
+<div class="ctl">
+<div class="seg" id="spreads" role="group" aria-label="牌陣"></div>
+<label class="tg"><input type="checkbox" id="rev" checked> 包括逆位</label>
+<button class="go" id="draw">洗牌抽牌</button>
+<button id="copy">複製結果</button>
+</div>
+<div class="row" id="row"></div>
+<div class="read" id="read"></div>
+<p class="small" id="copied" aria-live="polite"></p>
+<textarea id="fallback" readonly aria-label="複製用文字"></textarea>
+</section>
+
+<section class="band">
+<h2>點樣用（當鏡，唔當神諭）</h2>
+<ol class="steps">
+<li>將問題寫成「我可以點……」，唔好寫「會唔會……」。前者逼你諗行動，後者等運氣。</li>
+<li>洗牌、抽牌。抽完唔好重抽。想重抽，代表你心入面已經有想要嘅答案，將嗰個答案寫低。</li>
+<li>未睇解釋之前，先喺格仔寫低第一個諗法：呢張牌令你諗起最近邊件事？</li>
+<li>再撳「睇關鍵詞」，同你嘅第一個諗法比較。夾唔夾都冇所謂，重點係你寫咗乜。</li>
+<li>每張牌寫低一個細小、做得到嘅行動。</li>
+<li>留意自己嘅感覺：抽到某張牌鬆一口氣，定係失望？呢個反應比牌面更有資訊。</li>
+<li>唔好用嚟決定一單 trade 入唔入。嗰個問題交返俾你嘅 rules。</li>
+</ol>
+</section>
+
+<section class="band">
+<h2>全部 78 張</h2>
+<div class="bar">
+<div class="seg" id="filters" role="group" aria-label="篩選"></div>
+<input type="search" id="q" placeholder="搵牌名或者關鍵詞，例如 心碎、Tower" aria-label="搜尋">
+</div>
+<p class="small" id="count"></p>
+<div class="grid" id="all"></div>
+</section>
+
+<section class="band">
+<h2>想睇原版牌面同詳細解釋</h2>
+<ul class="src">
+<li><a href="https://en.wikipedia.org/wiki/Rider%E2%80%93Waite_Tarot">維基百科：Rider–Waite Tarot</a><br><span class="small">1909 年原版 78 張牌嘅圖，喺美國屬公有領域。</span></li>
+<li><a href="https://sacred-texts.com/tarot/pkt/">Sacred Texts：Waite《The Pictorial Key to the Tarot》（1911）</a><br><span class="small">設計者本人寫嘅原著，每張牌有圖、有正逆位解釋，仲有凱爾特十字牌陣。</span></li>
+<li><a href="https://labyrinthos.co/blogs/tarot-card-meanings-list/tagged/major-arcana">Labyrinthos：塔羅牌意思列表</a><br><span class="small">英文，現代講法，正逆位關鍵詞清楚。</span></li>
+<li><a href="https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/tarot-meaning-cheat-sheets-infographics-plus-free-printable-resource">Labyrinthos：78 張關鍵詞速查表（可列印）</a></li>
+<li><a href="https://apps.apple.com/app/id1155180220">Labyrinthos 塔羅 app（App Store）</a><br><span class="small">冇廣告，可以記錄每次抽牌同筆記。</span></li>
+</ul>
+</section>
+
+<section class="band">
+<footer>牌冇預測能力，只係一個隨機提示；意思係你自己諗出嚟嘅。呢度嘅關鍵詞係常見牌義嘅精簡版，參考 Waite 原著同現代牌義整理。</footer>
+</section>
+
+<script>
+{
+const NUM=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const MAJ=[
+['愚者','The Fool','新開始、冒險、天真','魯莽、唔計後果'],
+['魔術師','The Magician','有齊資源、行動力、專注','空談、操控人'],
+['女祭司','The High Priestess','直覺、內在、靜靜觀察','忽視直覺、收收埋埋'],
+['皇后','The Empress','豐盛、照顧、創造','依賴、停滯'],
+['皇帝','The Emperor','結構、紀律、權威','控制過度、僵化'],
+['教皇','The Hierophant','傳統、規矩、拜師','打破常規、唔信權威'],
+['戀人','The Lovers','選擇、關係、價值觀一致','不和、揀錯'],
+['戰車','The Chariot','意志、推進、贏','失控、方向唔清'],
+['力量','Strength','耐性、勇氣、溫柔地控制','自我懷疑'],
+['隱者','The Hermit','獨處、反省、搵答案','孤立、逃避人'],
+['命運之輪','Wheel of Fortune','轉變、週期、運氣','逆境、抗拒改變'],
+['正義','Justice','公平、因果、真相','唔公平、逃避責任'],
+['吊人','The Hanged Man','暫停、換角度、放手','拖延、白白犧牲'],
+['死神','Death','結束、轉變、清走舊嘢','抗拒結束'],
+['節制','Temperance','平衡、適度、耐心','失衡、過火'],
+['惡魔','The Devil','執著、慾望、被綁住','擺脫、醒覺'],
+['塔','The Tower','突然崩潰、真相揭露','拖住唔倒、避過一劫'],
+['星星','The Star','希望、復原、信心','失望、灰心'],
+['月亮','The Moon','不安、幻象、睇唔清','恐懼散去、真相浮面'],
+['太陽','The Sun','成功、開心、清晰','暫時陰霾'],
+['審判','Judgement','醒覺、反省、重新出發','自我批判、猶豫'],
+['世界','The World','完成、圓滿、整合','未完成、差一步']];
+const RK=[['一','Ace','A'],['二','Two','2'],['三','Three','3'],['四','Four','4'],['五','Five','5'],['六','Six','6'],['七','Seven','7'],['八','Eight','8'],['九','Nine','9'],['十','Ten','10'],['侍者','Page','P'],['騎士','Knight','Kn'],['皇后','Queen','Q'],['國王','King','K']];
+const SU={
+w:['權杖','Wands','#c8362f','行動、熱誠、事業',[['新動力、靈感、想開始','提唔起勁、延遲'],['計劃、望向遠方','怕走出舒適圈'],['擴展、等緊成果','進度受阻'],['慶祝、安定落腳','不安、未搞掂'],['競爭、意見不合','逃避衝突'],['勝利、被認可','失去認可、自滿'],['守住立場','頂唔順、想放棄'],['進展好快、消息到','延誤、心急'],['堅持、保持戒備','攰到極、多疑'],['擔得太多','學識放低'],['好奇、新點子','三分鐘熱度'],['衝勁、冒險','衝動、冇計劃'],['自信、有感染力','妒忌、缺乏安全感'],['有遠見嘅領導','專橫、急躁']]],
+c:['聖杯','Cups','#2f6fb0','感情、關係',[['新感情、情感滿瀉','壓抑感受'],['互相吸引、拍檔','關係失衡'],['朋友、慶祝','八卦、玩得太盡'],['冷淡、睇唔到眼前機會','重新投入'],['失落、只望住失去','接受、向前行'],['懷舊、童真','活喺過去'],['選擇太多、幻想','認清現實'],['離開、追求更深嘅嘢','唔敢走'],['滿足、願望達成','永遠唔夠'],['家庭和諧','家庭磨擦'],['情感訊息、創意','情緒化'],['浪漫、追求理想','唔切實際'],['同理心、照顧人','情緒依賴'],['情緒成熟、穩定','情緒操控']]],
+s:['寶劍','Swords','#4a4f66','諗法、衝突、溝通',[['清晰、突破','混亂、判斷錯'],['僵局、逃避決定','資訊太多、決定唔到'],['心碎、痛','慢慢復原'],['休息、恢復','焦躁、唔肯停'],['贏咗場交但輸咗人心','和解、收手'],['過渡、離開困境','走唔甩'],['策略、偷雞','被揭穿、良心不安'],['自己困住自己','發現出口'],['焦慮、失眠','放低擔憂'],['谷底、終結','最差已經過去'],['好奇、觀察','講多過做'],['急進、直接','魯莽'],['清醒、獨立','冷漠、尖酸'],['理性、有原則','濫用權力']]],
+p:['錢幣','Pentacles','#a07812','錢、身體、工作',[['新財源、新機會','錯失機會'],['兼顧幾樣嘢','顧此失彼'],['合作、手藝','團隊唔夾'],['守住、控制','守得太死，或者亂使'],['困難、匱乏','走出困境'],['施與受','關係唔對等'],['耐心等收成、評估','做咗唔見回報'],['專注練習、精進','敷衍、重複冇進步'],['自給自足、享受成果','過度依賴'],['家族財富、傳承','家族糾紛'],['學習、新計劃','唔切實際'],['勤力、穩陣','沉悶、停滯'],['實際、照顧','工作生活失衡'],['富足、穩健','貪心、死守']]]};
+const DECK=MAJ.map((m,i)=>({id:'M'+i,zh:m[0],en:m[1],up:m[2],rv:m[3],num:NUM[i],g:'M',col:'#7a3fa0',grp:'M',area:'人生大方向'}));
+for(const k of 'wcsp'){const s=SU[k];s[4].forEach((m,i)=>DECK.push({id:k+i,zh:s[0]+RK[i][0],en:RK[i][1]+' of '+s[1],up:m[0],rv:m[1],num:RK[i][2],g:k,col:s[2],grp:k,area:s[3]}));}
+const BY=Object.fromEntries(DECK.map(c=>[c.id,c]));
+const SP={
+one:['一張：今日',[['今日','今日最值得留意乜？']]],
+three:['三張：而家・卡住・下一步',[['而家','而家真實情況係點？'],['卡住','邊度卡住你？'],['下一步','一個細小、做得到嘅行動係乜？']]],
+week:['每週檢討',[['做得好','今個星期邊樣做得好，值得繼續？'],['卡住','今個星期邊度卡住？'],['下星期','下星期一個具體行動係乜？']]],
+choice:['兩個選擇',[['揀 A','揀 A，你最怕乜？'],['揀 B','揀 B，你最怕乜？'],['真正想要','拋開兩個選擇，你真正想要乜？']]]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const KEY='tarot-mirror-v1';
+let st=null;
+try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
+if(!st||!SP[st.sp]||!Array.isArray(st.cards)||!st.cards.every(x=>BY[x.id]))st=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}
+function deal(){const sp=st?st.sp:'three',rev=$('rev').checked;const ids=DECK.map(c=>c.id);for(let i=ids.length-1;i>0;i--){const j=rnd(i+1);[ids[i],ids[j]]=[ids[j],ids[i]];}const n=SP[sp][1].length;st={sp,rev,cards:ids.slice(0,n).map(id=>({id,r:rev&&rnd(2)===1})),notes:Array(n).fill(''),date:new Date().toLocaleDateString('zh-HK',{year:'numeric',month:'long',day:'numeric'})};save();render();}
+function face(c){return '<div class="face" style="--s:'+c.col+'"><span class="n">'+c.num+'</span><svg viewBox="0 0 40 60" aria-hidden="true"><use href="#g-'+c.g+'"/></svg><span class="nm">'+c.zh+'</span><span class="en">'+c.en+'</span></div>';}
+function render(){
+const pos=SP[st.sp][1];
+$('spreads').innerHTML=Object.entries(SP).map(([k,v])=>'<button type="button" data-sp="'+k+'" aria-pressed="'+(k===st.sp)+'">'+v[0]+'</button>').join('');
+$('rev').checked=!!st.rev;
+const row=$('row');row.style.setProperty('--n',st.cards.length);
+row.innerHTML=st.cards.map((x,i)=>{const c=BY[x.id];return '<figure class="slot"><div class="card'+(x.r?' rev':'')+'" role="img" aria-label="'+c.zh+(x.r?'（逆位）':'')+'">'+face(c)+'</div><figcaption><b>'+pos[i][0]+'</b>'+(x.r?' · 逆位':'')+'</figcaption></figure>';}).join('');
+$('read').innerHTML=st.cards.map((x,i)=>{const c=BY[x.id];return '<div class="note"><h3>'+pos[i][0]+'：'+c.zh+(x.r?'（逆位）':'')+'</h3><p class="q">'+pos[i][1]+'</p><textarea data-i="'+i+'" placeholder="呢張牌令你諗起邊件事？先寫，再睇關鍵詞" aria-label="'+pos[i][0]+'嘅筆記"></textarea><details><summary>睇關鍵詞</summary><p class="kw'+(x.r?' dim':'')+'"><span class="tag">正位</span>'+c.up+'</p><p class="kw'+(x.r?'':' dim')+'"><span class="tag">逆位</span>'+c.rv+'</p><p class="small">範疇：'+c.area+' · '+c.en+'</p></details></div>';}).join('');
+document.querySelectorAll('#read textarea').forEach(t=>{t.value=st.notes[+t.dataset.i]||'';t.addEventListener('input',()=>{st.notes[+t.dataset.i]=t.value;save();});});
+}
+$('spreads').addEventListener('click',e=>{const b=e.target.closest('button[data-sp]');if(!b)return;st.sp=b.dataset.sp;deal();});
+$('draw').addEventListener('click',deal);
+$('rev').addEventListener('change',()=>{st.rev=$('rev').checked;save();});
+$('copy').addEventListener('click',async()=>{const pos=SP[st.sp][1];const txt='塔羅 review｜'+st.date+'｜'+SP[st.sp][0]+'\n\n'+st.cards.map((x,i)=>{const c=BY[x.id];return pos[i][0]+'：'+c.zh+(x.r?'（逆位）':'')+' — '+(x.r?c.rv:c.up)+'\n諗法：'+(st.notes[i]||'（未寫）');}).join('\n\n');const fb=$('fallback');try{await navigator.clipboard.writeText(txt);$('copied').textContent='已複製，可以貼落你嘅 journal。';fb.style.display='none';}catch(e){fb.value=txt;fb.style.display='block';fb.select();$('copied').textContent='自動複製唔到，下面啲字已經揀咗，自己複製就得。';}});
+const FL=[['all','全部'],['M','大阿爾克那'],['w','權杖'],['c','聖杯'],['s','寶劍'],['p','錢幣']];
+let fl='all';
+function list(){const q=$('q').value.trim().toLowerCase();const xs=DECK.filter(c=>(fl==='all'||c.grp===fl)&&(!q||(c.zh+c.en+c.up+c.rv).toLowerCase().includes(q)));$('filters').innerHTML=FL.map(([k,v])=>'<button type="button" class="chip" data-f="'+k+'" aria-pressed="'+(k===fl)+'">'+v+'</button>').join('');$('count').textContent='顯示 '+xs.length+' / 78 張';$('all').innerHTML=xs.length?xs.map(c=>'<div class="item" style="--s:'+c.col+'"><svg viewBox="0 0 40 60" aria-hidden="true"><use href="#g-'+c.g+'"/></svg><div><h3>'+c.num+' · '+c.zh+' <span class="en">'+c.en+'</span></h3><p><span class="tag">正位</span>'+c.up+'</p><p><span class="tag">逆位</span>'+c.rv+'</p></div></div>').join(''):'<p class="small">搵唔到「'+esc(q)+'」。試吓牌名、英文名或者其他關鍵詞。</p>';}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;fl=b.dataset.f;list();});
+$('q').addEventListener('input',list);
+if(st)render();else deal();
+list();
+}
+</script>
+<div data-fpw-sub></div>
+<script src="../sub.js" defer></script>
+</body>
+</html>

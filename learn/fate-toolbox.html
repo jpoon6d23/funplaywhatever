@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="命、卜、相三大類點運作：八字、紫微斗數、星座同 12 宮、星盤、塔羅、六爻、風水羅盤同九宮飛星。入一個出世時間，四套系統即刻各自計一次；仲有歷史源流同證據。">
+<meta property="og:title" content="算命占卦風水工具箱">
+<meta property="og:description" content="命、卜、相三大類點運作：八字、紫微斗數、星座同 12 宮、星盤、塔羅、六爻、風水羅盤同九宮飛星。入一個出世時間，四套系統即刻各自計一次；仲有歷史源流同證據。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jpoon6d23.github.io/funplaywhatever/learn/fate-toolbox.html">
+<meta property="og:image" content="https://jpoon6d23.github.io/funplaywhatever/img/og/fate-toolbox.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="算命占卦風水工具箱">
+<meta property="og:site_name" content="玩笑但">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jpoon6d23.github.io/funplaywhatever/learn/fate-toolbox.html">
+<title>算命占卦風水工具箱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, curious, honest; explains the machinery, then says what it can and can't do
+   IDEA: an almanac laid on a night table: one birth moment fed into four systems side by side
+   PICTURE: live outputs (八字 pillars, 紫微 grid, star chart wheel), a luopan, a flying-star grid
+   COLOUR and TYPE: violet-black cloth, cream panels, one sharp red, sky blue links; Noto Serif TC titles, Noto Sans TC body
+   LAYOUT: overview cards, the four-system calculator, then signs and houses, chart, 八字/紫微, 卜, 風水, use, history, evidence */
+:root{color-scheme:dark;--bg:#16111d;--panel:#211a2b;--panel2:#2a2136;--line:#3a3048;--ink:#efe9f4;--muted:#b4a9c3;--face:#f6f0e4;--faceink:#1d1724;--red:#e0574a;--blue:#8fc1e3;--gold:#e7c06a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px)}h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:12px}h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{color:var(--muted);font-size:17px;margin-top:12px}
+a{color:var(--blue);text-underline-offset:3px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:20px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px}
+.card dt{color:var(--muted)}.card dd{margin:0}
+.hero .card svg.ic{width:56px;height:56px;color:var(--gold);margin-bottom:6px}
+.k{color:var(--gold)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end;margin-top:14px}
+label{font-size:14px;color:var(--muted);display:grid;gap:4px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
+button[aria-pressed=true]{background:var(--face);color:var(--faceink);border-color:var(--face)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.err{color:#ff9b91;font-size:14px;min-height:20px;margin-top:6px}
+.pill{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin:10px 0}
+.pill div{background:var(--face);color:var(--faceink);border-radius:10px;padding:8px 4px}
+.pill small{display:block;font-size:13px;opacity:.7}
+.pill b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(22px,4vw,28px);line-height:1.25;font-weight:600}
+.bars{display:grid;gap:5px;margin-top:8px}
+.bar{display:grid;grid-template-columns:22px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:3px;background:var(--line);overflow:hidden}.bar i span{display:block;height:100%}
+.zg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px}
+.zc{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px;min-height:70px;font-size:13px;line-height:1.35}
+.zc .b{color:var(--muted)}.zc .s{color:var(--gold)}
+.zc.ming{border-color:var(--red);background:#3a2230}
+.zcen{grid-row:2/4;grid-column:2/4;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:transparent;border:1px dashed var(--line);border-radius:8px;font-size:14px;color:var(--muted);padding:6px}
+.list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}.list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.list li span:last-child{text-align:right}
+.sum{margin-top:16px;padding:14px 16px;border-left:3px solid var(--red);border-radius:0;background:var(--panel);max-width:none}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+.fig{max-width:460px;margin:0 auto;width:100%}
+.fig svg{width:100%;height:auto;display:block}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl .y{font-family:"Noto Serif TC",serif;color:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:6px;margin-right:6px;background:#3a2a3f;color:#f3c9c4}
+.tag.w{background:#22344a;color:#bfe0f6}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:460px;margin:12px 0}
+.fs div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;min-height:96px}
+.fs b{display:block;font-family:"Noto Serif TC",serif;font-size:26px;line-height:1.2}
+.fs small{display:block;font-size:13px;color:var(--muted)}
+.fs .bad{border-color:var(--red);background:#3a2230}
+.small{font-size:13px;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.steps{margin:0;padding-left:1.3em;max-width:70ch}.steps li{margin-bottom:6px}
+.src{padding-left:1.2em;max-width:80ch}.src li{margin-bottom:8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);white-space:normal}.stack td:empty{display:none}.tl li{grid-template-columns:84px minmax(0,1fr)}.zc{min-height:64px;padding:4px}}
+.topbar{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px) 0}.site-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 0}.site-back:hover{color:var(--ink)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="topbar"><a class="site-back" href="../#learn">← 玩笑但 · 學習</a></div>
+<nav class="nav" aria-label="章節">
+<a href="#overview">三大類</a><a href="#ming">命：同一 set 數據</a><a href="#signs">星座同 12 宮</a><a href="#chart">星盤</a><a href="#bazi">八字同紫微</a><a href="#bu">卜</a><a href="#xiang">風水同相</a><a href="#use">點樣用</a><a href="#history">歷史源流</a><a href="#evidence">證據</a><a href="#bridge">搭過去</a><a href="#sources">來源</a>
+</nav>
+
+<section class="band hero" id="overview">
+<h1>算命占卦風水工具箱</h1>
+<p class="lead">全部可以按「輸入係乜」分三類。命，就係睇你出世嗰下；卜，就係逐次問、逐次抽；相，就係睇外形同你住嘅空間。</p>
+<div class="g3">
+<div class="card"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><ellipse cx="28" cy="28" rx="24" ry="10" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-20 28 28)"/><circle cx="50" cy="20" r="3.5" fill="currentColor"/></svg>
+<h3>命</h3><dl><dt>輸入</dt><dd>出世嗰一刻（有啲要埋地點）</dd><dt>例子</dt><dd>八字、紫微斗數、西洋占星、人類圖</dd><dt>重新計</dt><dd>一世一個盤，之後每年、每 10 年拎出嚟對照</dd><dt>聲稱原理</dt><dd>出世嗰刻天地嘅狀態「印」落你身上</dd></dl></div>
+<div class="card"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="8" width="24" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-10 22 27)"/><circle cx="40" cy="38" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M40 33v10M35 38h10" stroke="currentColor" stroke-width="1.5"/></svg>
+<h3>卜</h3><dl><dt>輸入</dt><dd>問問題嗰一刻</dd><dt>例子</dt><dd>塔羅、易經六爻、求籤、擲筊</dd><dt>重新計</dt><dd>每條問題重新抽</dd><dt>聲稱原理</dt><dd>你誠心問，神或者宇宙幫你揀咗個結果</dd></dl></div>
+<div class="card"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="28" cy="28" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M28 18l3 10-3 10-3-10z" fill="currentColor"/></svg>
+<h3>相</h3><dl><dt>輸入</dt><dd>你嘅樣、你隻手、你住嘅屋</dd><dt>例子</dt><dd>面相、手相、風水</dd><dt>重新計</dt><dd>外表變咗、搬屋、風水仲要每年計</dd><dt>聲稱原理</dt><dd>外表同環境係命運嘅「徵兆」</dd></dl></div>
+</div>
+</section>
+
+<section class="band" id="ming">
+<h2>命：出世嗰下，同一 set 數據，唔同解釋</h2>
+<p>八字、紫微斗數、西洋占星、人類圖，輸入都係出世嗰一刻，分別只係計咩數、點樣解釋。入一個出世時間，下面幾套系統會即刻各自計一次。</p>
+<form class="form" id="f" novalidate>
+<label>出世日期<input type="date" id="dt" value="1985-06-15" required></label>
+<label>出世時間<input type="time" id="tm" value="08:30" required></label>
+<label>出世地點<select id="city"></select></label>
+<label>時區<select id="tz">
+<option value="8">UTC+8 香港、澳門、中國、台灣</option>
+<option value="9">UTC+9 香港夏令（1979 年或之前嘅夏天）</option>
+<option value="0">UTC+0 英國冬令</option>
+<option value="1">UTC+1 英國夏令</option>
+<option value="10">UTC+10 悉尼冬令</option>
+<option value="11">UTC+11 悉尼夏令</option>
+<option value="-5">UTC−5 多倫多冬令</option>
+<option value="-4">UTC−4 多倫多夏令</option>
+</select></label>
+<button class="go" type="submit">四套一齊計</button>
+</form>
+<p class="err" id="err" aria-live="polite"></p>
+<div class="g2" id="out"></div>
+<p class="sum" id="sum"></p>
+<table class="stack">
+<thead><tr><th>系統</th><th>輸入</th><th>用唔用天上真實位置</th><th>計出嚟嘅係乜</th></tr></thead>
+<tbody>
+<tr><td>八字</td><td>出世年月日時</td><td>只用太陽（節氣），其餘係曆法循環</td><td>四柱八個字、五行、十神</td></tr>
+<tr><td>紫微斗數</td><td>農曆年月日時、性別</td><td>唔用：星名借真星，位置全部由日子計出嚟</td><td>12 宮、14 粒主星同幾十粒輔星</td></tr>
+<tr><td>西洋占星</td><td>出世時間同地點</td><td>用：太陽、月亮、行星嘅真實位置</td><td>星盤：行星 × 星座 × 宮</td></tr>
+<tr><td>人類圖</td><td>出世時間同地點</td><td>用：出世一刻，加出世前太陽行咗 88°（大約 3 個月前）嗰刻</td><td>9 個中心、64 個閘門、5 種類型</td></tr>
+</tbody></table>
+<h3 style="margin-top:22px">佢哋聲稱嘅邏輯</h3>
+<p>中國叫「天人感應」：古人見到天決定季節、潮汐同收成，就推論天都決定人，BB 出世吸第一啖氣嗰刻，當時天地嘅五行就印落佢身上。西方叫 as above, so below（天上點，地上就點）：行星以前被當係神，火星紅色似血，就叫戰神 Mars，於是占星話火星強嘅人衝動好鬥。</p>
+<p>兩個講法都冇講到點樣影響。隔咁遠都影響到嘢嘅，只有引力同電磁力（光）。接生醫生企喺 50 cm 外，拉 BB 嘅引力已經大過火星最近地球嗰陣；產房盞燈光過火星大約 1,600 萬倍。四套系統亦從來冇互相核對過：如果佢哋真係量緊同一樣嘢，答案應該一致，好似三支溫度計量同一杯水咁。</p>
+</section>
+
+<section class="band" id="signs">
+<h2>12 星座同 12 宮</h2>
+<p class="lead" style="margin-top:0">星座就即係太陽一年轉一圈；宮就係地球一日自轉一圈。</p>
+<div class="g2">
+<div class="card"><h3>12 星座：太陽「一年」行一圈，切做 12 段</h3><p>由地球望出去，太陽一年之內喺星空背景上面行一個圈，叫<span class="k">黃道</span>。將呢個 360° 嘅圈平均切做 12 份，每份 30°，就係 12 星座，起點係春分點（白羊座 0°）。「你係咩星座」＝你出世嗰陣，太陽喺黃道邊一段。</p><p style="margin:0">八字嘅月份都係切同一條黃道：星座由「中氣」開始切，八字月份由「節」開始切，兩者差 15°。</p></div>
+<div class="card"><h3>12 宮：地球「一日」自轉一圈，切做 12 段</h3><p>地球每日自轉一圈，成個星座圈每日喺你頭頂轉一次，大約每 2 個鐘有一個新星座喺東邊升上嚟。出世嗰刻東邊地平線上面嗰個，叫<span class="k">上升星座</span>。由上升點開始將天空切做 12 份，就係 12 宮。</p><p style="margin:0">宮跟地平線，唔會郁，所以一定要準確嘅出世時間同地點，同八字要時辰係同一個道理。</p></div>
+</div>
+<table class="stack">
+<thead><tr><th>星座</th><th>大約日子</th><th>由邊個中氣開始</th><th>元素</th><th>模式</th><th>守護星</th></tr></thead>
+<tbody id="signTbl"></tbody></table>
+<p class="small" style="margin-top:10px">元素：火、土、風、水各管三個星座。模式：本位＝季節開始，固定＝季節中間，變動＝季節尾。括號係現代占星加嘅行星。</p>
+<p><span class="k">名同星座已經錯開：</span>地軸好似陀螺咁慢慢擺（歲差），每 72 年移 1°，所以二千年前定喺白羊座嘅春分點，而家已經移入雙魚座。天上真正嘅星座大細唔一，太陽喺處女座停留 44 日，喺天蠍座只係 7 日；每年 11 月 30 日至 12 月 17 日，太陽其實喺第 13 個星座「蛇夫座」。占星師嘅回應係：星座本來跟季節切，唔係跟天上啲星，即係星座同佢個名所指嘅星座已經冇關係。</p>
+<table class="stack">
+<thead><tr><th>宮</th><th>西洋嘅意思</th><th>紫微最接近嘅宮</th></tr></thead>
+<tbody id="houseTbl"></tbody></table>
+<p class="small" style="margin-top:10px">紫微另外多咗福德、父母兩個宮。兩套嘅人生範疇幾乎一樣，因為唐代傳入嘅希臘、波斯占星好可能係同一個祖先；但砌法完全唔同：西洋宮由地球自轉同地點計，紫微宮用農曆月同時辰數格仔。</p>
+</section>
+
+<section class="band" id="chart">
+<h2>星盤係乜</h2>
+<div class="g2" style="align-items:center">
+<div class="fig"><svg id="wheel" viewBox="0 0 340 340" role="img" aria-label="根據上面出世時間計出嚟嘅簡化星盤"></svg></div>
+<div>
+<p>星盤＝喺你出世嗰刻、喺出世地點，抬頭睇成個天空，將太陽、月亮同行星嘅位置攤平喺一個圈度。左邊幅圖係用上面入嘅時間計嘅：外圈係星座（跟天空轉），內圈數字係宮（跟地平線），左邊水平線係上升點，向上嗰條係天頂（MC）。</p>
+<p><span class="k">點讀：</span>行星＝乜嘢，星座＝點樣，宮＝喺邊方面。例如「火星喺白羊座，第 10 宮」：火星代表衝勁，白羊代表直接、急，第 10 宮代表事業，加埋就係「做事業好衝、好急」。</p>
+<p><span class="k">相位：</span>兩粒行星之間嘅角度。0° 合相（融合）、60° 六分（小助力）、90° 刑（張力）、120° 拱（和諧）、180° 沖（對立）。</p>
+<p class="small">分宮制有十幾種（例如 Placidus、整宮制），同一個人用唔同制度，行星會落唔同嘅宮。呢度用最古老嘅整宮制；上升同月亮位置係大約數。</p>
+</div>
+</div>
+<table class="stack">
+<thead><tr><th>行星</th><th>代表</th><th>行一圈幾耐</th></tr></thead>
+<tbody>
+<tr><td>太陽</td><td>自我、核心</td><td>1 年</td></tr><tr><td>月亮</td><td>情緒、安全感</td><td>27.3 日</td></tr><tr><td>水星</td><td>思考、溝通</td><td>大約 1 年（貼住太陽）</td></tr><tr><td>金星</td><td>愛、美、價值觀</td><td>大約 1 年（貼住太陽）</td></tr><tr><td>火星</td><td>行動、衝勁</td><td>大約 2 年</td></tr><tr><td>木星</td><td>擴張、好運</td><td>大約 12 年</td></tr><tr><td>土星</td><td>限制、紀律、時間</td><td>大約 29 年</td></tr><tr><td>天王星</td><td>突變、反叛</td><td>大約 84 年</td></tr><tr><td>海王星</td><td>夢想、模糊</td><td>大約 165 年</td></tr><tr><td>冥王星</td><td>轉化、權力</td><td>大約 248 年</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:10px">天王、海王、冥王係 1781 年之後先發現，所以古代占星冇。行得越慢嘅行星，同一年出世嘅人全部一樣，即係唔會講到個人。</p>
+</section>
+
+<section class="band" id="bazi">
+<h2>八字同紫微點排</h2>
+<div class="g2">
+<div class="card"><h3>八字</h3>
+<ol class="steps">
+<li><span class="k">天干</span> 10 個：甲乙丙丁戊己庚辛壬癸（甲乙木、丙丁火、戊己土、庚辛金、壬癸水）。<span class="k">地支</span> 12 個：子丑寅卯辰巳午未申酉戌亥，即係 12 生肖同 12 個時辰。</li>
+<li>一干配一支，兩邊每次一齊行一格：甲子、乙丑、丙寅……行 60 格先返到甲子（60 係 10 同 12 嘅最小公倍數），叫六十甲子。</li>
+<li>年、月、日、時各配一個干支，4 柱 × 2 字＝八個字。年由立春（大約 2 月 4 日）開始；月跟節氣；日係 60 日循環，幾千年冇斷過；時每 2 個鐘一個。</li>
+<li>月干由年干決定（口訣「五虎遁」），時干由日干決定（口訣「五鼠遁」）。</li>
+<li>日柱天干叫<span class="k">日主</span>，代表你自己。其他字同日主比較五行生剋，改名做十神：生我＝印、我生＝食傷、我剋＝財、剋我＝官殺、同我＝比劫。問錢睇財，問事業睇官。</li>
+<li>搵出令成個盤平衡嗰種五行，叫<span class="k">用神</span>。之後每 10 年行一步<span class="k">大運</span>，每年再用嗰年嘅干支（流年）對照。</li>
+</ol></div>
+<div class="card"><h3>五行生剋</h3>
+<div class="fig" style="max-width:320px"><svg id="wx" viewBox="0 0 320 300" role="img" aria-label="五行相生相剋圖"></svg></div>
+<p class="small" style="margin:6px 0 0"><span style="color:#7fc8a9">實線＝生</span>：木生火、火生土、土生金、金生水、水生木。<span style="color:#ff9b91">虛線＝剋</span>：木剋土、土剋水、水剋火、火剋金、金剋木。八字同風水都用同一套。</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>紫微斗數</h3>
+<ol class="steps">
+<li>用<span class="k">農曆</span>月同日（八字就用節氣）。畫一個 4 × 4 方格，用外圈 12 格，每格固定一個地支。</li>
+<li><span class="k">安命宮</span>：由寅格當正月，順時針數到出世農曆月；再由嗰格當子時，逆時針數到出世時辰，停喺邊格就係命宮。</li>
+<li>由命宮逆時針排十二宮：命宮、兄弟、夫妻、子女、財帛、疾厄、遷移、交友、官祿、田宅、福德、父母。</li>
+<li>用年干同五虎遁幫每格配天干；命宮干支查「納音」，得出水二局、木三局、金四局、土五局或火六局，局數即係 2 至 6。</li>
+<li><span class="k">安紫微星</span>：農曆日 ÷ 局數，除唔盡就向前借，借到除得盡為止；商數由寅格數起，借咗單數就退返咁多格，雙數就進。例如水二局、初三：(3+1)÷2＝2，數到卯，借咗 1（單數）退 1 格，紫微喺寅。</li>
+<li>紫微定咗，其餘 13 粒主星按固定距離排：紫微系 6 粒（紫微、天機、太陽、武曲、天同、廉貞），天府系 8 粒（天府、太陰、貪狼、巨門、天相、天梁、七殺、破軍）。再加幾十粒輔星同煞星。</li>
+<li><span class="k">四化</span>：年干決定 4 粒星變化祿、化權、化科、化忌，例如甲年：廉貞化祿、破軍化權、武曲化科、太陽化忌。每 10 年一個<span class="k">大限</span>，起運歲數＝局數。</li>
+</ol>
+<p class="small" style="margin:0">上面計算器入面嘅紫微盤，就係行咗第 1 至 6 步嘅結果。</p></div>
+</section>
+
+<section class="band" id="bu">
+<h2>卜：逐次問、逐次抽</h2>
+<p>聲稱原理：你誠心問，神或者宇宙幫你揀咗嗰個結果，所以有「心誠則靈」同「唔准問第二次」。實際上係一個隨機數，加你（或者解牌嘅人）嘅解讀。</p>
+<div class="g2">
+<div class="card"><h3>塔羅</h3><p>78 張：22 張大阿爾克那（人生大事，0 愚者到 21 世界）＋ 56 張小阿爾克那（4 個花色 × 14：權杖＝行動、聖杯＝感情、寶劍＝諗法、錢幣＝錢同工作）。洗牌、擺牌陣，每個位置預先定咗意思，再睇牌名、位置、正逆位。</p><p style="margin:0"><a href="tarot.html">打開塔羅工具（抽牌、寫諗法、查晒 78 張）</a></p></div>
+<div class="card"><h3>易經六爻</h3><p>擲 3 個銅錢，一面當 3、一面當 2，加埋得 6、7、8、9。單數係陽爻、雙數係陰爻；6 同 9 係「動爻」，會陰陽互換。擲 6 次由下疊上，得出本卦；動爻變咗就係變卦。64 卦＝2⁶。</p>
+<div class="small">每條爻出現機率：銅錢法（紅）vs 最古老嘅蓍草法（藍）</div>
+<div class="bars" id="yao"></div></div>
+<div class="card"><h3>求籤</h3><p>例如黃大仙：跪低講出問題，搖籤筒直至跌出一支，再擲筊問神係咪呢支，得到確認先算數，之後對返籤文，好多人再搵解籤檔俾錢解。籤文多數係古詩，解法好闊。</p></div>
+<div class="card"><h3>擲筊</h3><p>兩塊半月形木，一面平、一面凸。一平一凸叫「聖杯」，即係神話「得」；兩平叫「笑杯」；兩凸叫「陰杯」。如果每塊兩面機會各半，聖杯機會係 50%，同擲銀仔一樣。</p></div>
+</div>
+</section>
+
+<section class="band" id="xiang">
+<h2>相：風水、面相、手相</h2>
+<h3>風水嘅邏輯</h3>
+<p>晉朝郭璞（傳）《葬書》：「氣乘風則散，界水則止。古人聚之使不散，行之使有止，故謂之風水。」核心係「藏風聚氣」。原本有實際道理：背山面水、坐北向南，喺中國即係冬天曬到太陽、擋住凍嘅北風、有水用、唔怕水浸。後來先抽象化成羅盤公式。風水睇嘅唔係你個人，係你長時間留喺度嘅空間：屋企、床、書枱、寫字樓，同祖墳。</p>
+<div class="g2">
+<div class="card"><h3>巒頭派（形勢）：睇形狀</h3><p>睇山、水、路、樓嘅形狀同位置。四象：前朱雀（明堂、開揚、有水）、後玄武（靠山）、左青龍、右白虎（左右由屋入面向外望計）。</p>
+<div class="fig" style="max-width:300px"><svg viewBox="0 0 300 230" role="img" aria-label="四象：前朱雀、後玄武、左青龍、右白虎">
+<rect x="112" y="88" width="76" height="56" rx="6" fill="#f6f0e4"/><text x="150" y="121" text-anchor="middle" font-size="15" fill="#1d1724">屋</text>
+<path d="M150 82 L150 62" stroke="#8fc1e3" stroke-width="1.5"/><path d="M144 68 L150 60 L156 68" fill="none" stroke="#8fc1e3" stroke-width="1.5"/>
+<rect x="95" y="14" width="110" height="40" rx="8" fill="#22344a"/><text x="150" y="31" text-anchor="middle" font-size="14" fill="#bfe0f6">前：朱雀</text><text x="150" y="47" text-anchor="middle" font-size="13" fill="#bfe0f6">開揚、有水</text>
+<rect x="95" y="176" width="110" height="40" rx="8" fill="#3a2a3f"/><text x="150" y="193" text-anchor="middle" font-size="14" fill="#f3c9c4">後：玄武</text><text x="150" y="209" text-anchor="middle" font-size="13" fill="#f3c9c4">靠山</text>
+<rect x="6" y="96" width="92" height="40" rx="8" fill="#2a2136" stroke="#3a3048"/><text x="52" y="113" text-anchor="middle" font-size="14" fill="#efe9f4">左：青龍</text><text x="52" y="129" text-anchor="middle" font-size="13" fill="#b4a9c3">要高少少</text>
+<rect x="202" y="96" width="92" height="40" rx="8" fill="#2a2136" stroke="#3a3048"/><text x="248" y="113" text-anchor="middle" font-size="14" fill="#efe9f4">右：白虎</text><text x="248" y="129" text-anchor="middle" font-size="13" fill="#b4a9c3">要低少少</text>
+</svg></div></div>
+<div class="card"><h3>理氣派：用羅盤同時間計</h3><p><span class="k">羅盤</span>中間係指南針（天池），外面一圈圈係八卦、24 山（每山 15°）等等，用嚟量屋嘅<span class="k">坐向</span>（屋背向邊、屋面向邊）。<span class="k">八宅</span>按出世年份分東四命、西四命，配屋嘅坐向。<span class="k">玄空飛星</span>用洛書九個數字，按 20 年一個「運」同每一年喺九個方位飛動。</p>
+<div class="fig" style="max-width:300px"><svg id="lp" viewBox="0 0 300 300" role="img" aria-label="羅盤：中間天池，外面八卦同24山，南方喺上面"></svg></div>
+<p class="small" style="margin:0">羅盤傳統南方喺上面，所以東喺左邊。</p></div>
+</div>
+<h3 style="margin-top:22px">流年九宮飛星：點解要每年重新計</h3>
+<p>洛書係一個 3 × 3 數字方陣，橫、直、斜加埋都係 15。玄空飛星話每年中間嗰個數字都會變，其餘按固定路線（中 → 西北 → 西 → 東北 → 南 → 北 → 西南 → 東 → 東南）飛出去。所以去年要「避」嘅方位，今年就搬咗位。年份以立春分界。</p>
+<div class="seg" id="yrs" role="group" aria-label="揀年份"></div>
+<div class="fs" id="fs" aria-live="polite"></div>
+<p class="small" id="fsnote"></p>
+<p>理氣派話二黑（病）同五黃（災）嗰兩個方位要避，然後就會建議你擺銅葫蘆、五帝錢、八卦鏡去「化解」，呢啲就係風水嘅生意。真正有道理嘅部分係採光、通風、防潮、少雜物、床唔好正對門（私隱同安全感），唔使羅盤都知。</p>
+<div class="g2">
+<div class="card"><h3>面相</h3><p>將塊面分「三停」（上：額、中：鼻、下：下巴）同「五官」。邏輯好多係化石規則：古代面圓肉厚＝食得飽＝有錢，所以「面圓有福」；但英格蘭 2023–24 年，最窮地區有 37.4% 成年人肥胖，最富裕地區只有 19.8%，規則反轉咗。真實效果經「人」：美國研究叫人淨係睇候選人相一秒，揀「似有能力」嗰個，預中咗 2004 年 68.8% 參議院選舉。唔係個樣決定命，係人哋睇你個樣點對你。</p></div>
+<div class="card"><h3>手相</h3><p>睇三條主線：生命線、智慧線、感情線，加掌丘同手形。掌紋喺娘胎第 3 個月左右已經形成，同壽命冇關係。少數真嘅醫學徵兆（例如手指尾變鼓槌狀，可能係心肺問題）講嘅係而家健康，唔係將來。</p></div>
+</div>
+</section>
+
+<section class="band" id="use">
+<h2>點樣運用：當鏡，唔當神諭</h2>
+<div class="g2">
+<div class="card"><h3>命</h3><ul class="steps"><li>將描述當一張問題清單：邊句啱你、邊句唔啱，點解？</li><li>唔好用嚟揀伴侶、揀工、揀投資。</li><li>聽到「化解」要收費，就停。</li><li>記住：同你同一個八字嘅人，全世界每次大約有 3 萬個同時出世。</li></ul></div>
+<div class="card"><h3>卜</h3><ul class="steps"><li>問「我可以點……」，唔好問「會唔會……」。</li><li>未睇解釋之前，先寫低第一個諗法。</li><li>唔重抽；想重抽，代表你心入面已經有答案，寫低佢。</li><li>留意抽到之後係鬆一口氣定失望，呢個反應比牌面更有資訊。</li></ul></div>
+<div class="card"><h3>風水同相</h3><ul class="steps"><li>只攞有實際道理嘅部分：採光、通風、防潮、動線。</li><li>唔買化煞產品。</li><li>搬屋用實際標準：交通、價錢、噪音、日照。</li></ul></div>
+<div class="card"><h3>決定卡住時</h3><ul class="steps"><li>兩個選擇真係差唔多，就擲銀仔做 tiebreaker。</li><li>銀仔喺半空嗰刻，你通常已經知道自己想佢跌邊面。</li><li>Trade 入唔入交返俾你嘅 rules，唔好交俾任何一樣。</li></ul></div>
+</div>
+</section>
+
+<section class="band" id="history">
+<h2>歷史源流</h2>
+<ol class="tl" id="tl"></ol>
+</section>
+
+<section class="band" id="evidence">
+<h2>證據話你知</h2>
+<div class="g3" id="ev"></div>
+</section>
+
+<section class="band" id="bridge">
+<h2>由你識嘅嘢搭過去</h2>
+<table class="stack"><thead><tr><th>你識嘅</th><th>對應嘅新嘢</th></tr></thead><tbody id="br"></tbody></table>
+</section>
+
+<section class="band" id="sources">
+<h2>資料來源</h2>
+<ul class="src">
+<li><a href="https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/references-and-resources/ethics-and-religious-studies/Nan_Lian_Garden/data6.pdf">香港教育局：黃道十二宮（中氣、節氣對照，傳入中國）</a></li>
+<li><a href="https://go-astronomy.com/zodiac-constellations.htm">Go Astronomy：黃道星座、蛇夫座、太陽停留日數</a></li>
+<li><a href="https://scholarlypublications.universiteitleiden.nl/access/item%3A2942700/view">Kotyk（萊頓大學）：唐代佛教占星同外來占星</a></li>
+<li><a href="https://zh.wikisource.org/zh-hant/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD">維基文庫：《紫微斗數全書》</a>　<a href="https://zh.wikisource.org/zh-hant/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3">《淵海子平》</a></li>
+<li><a href="https://sacred-texts.com/tarot/pkt/">Sacred Texts：Waite《The Pictorial Key to the Tarot》</a>　<a href="https://en.wikipedia.org/wiki/Rider%E2%80%93Waite_Tarot">維基百科：Rider–Waite Tarot</a></li>
+<li><a href="https://www.nber.org/papers/w23709">Mocan &amp; Yu：龍年 BB 嘅自我實現預言</a>　<a href="https://www.nber.org/papers/w22487">Levitt：擲銀仔同人生決定</a></li>
+<li><a href="https://collaborate.princeton.edu/en/publications/psychology-inferences-of-competence-from-faces-predict-election-o/">Todorov 等（Science, 2005）：睇樣預測選舉</a></li>
+<li><a href="https://www.gov.uk/government/statistics/obesity-profile-may-2025-update/obesity-profile-short-statistical-commentary-may-2025">英國政府：英格蘭肥胖數字（按貧富地區）</a></li>
+<li><a href="https://ore.exeter.ac.uk/repository/handle/10871/39866">Exeter 大學：英格蘭足球青訓嘅相對年齡效應</a></li>
+<li><a href="https://ideas.repec.org/a/eee/jobhdp/v137y2016icp71-85.html">Brooks 等（2016）：儀式點樣減低焦慮</a></li>
+</ul>
+<p class="small">計算器嘅簡化：上升同月亮位置係大約數；用整宮制；未計真太陽時；23:00 之後當第二日；紫微閏月按本月計、農曆日子按中國時間計，各派做法唔同。</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.8/lunar.js"></script>
+<script>
+{
+const G='甲乙丙丁戊己庚辛壬癸',Z='子丑寅卯辰巳午未申酉戌亥',SX='鼠牛虎兔龍蛇馬羊猴雞狗豬';
+const GE='木木火火土土金金水水',ZE='水土木木土火火土金金土水';
+const EC={木:'#7fc8a9',火:'#ff8a7a',土:'#e7c06a',金:'#cfd3dc',水:'#8fc1e3'};
+const S=['白羊','金牛','雙子','巨蟹','獅子','處女','天秤','天蠍','射手','摩羯','水瓶','雙魚'];
+const SIGN=[['3月21日','春分','火','本位','火星'],['4月20日','穀雨','土','固定','金星'],['5月21日','小滿','風','變動','水星'],['6月21日','夏至','水','本位','月亮'],['7月23日','大暑','火','固定','太陽'],['8月23日','處暑','土','變動','水星'],['9月23日','秋分','風','本位','金星'],['10月23日','霜降','水','固定','火星（冥王星）'],['11月22日','小雪','火','變動','木星'],['12月22日','冬至','土','本位','土星'],['1月20日','大寒','風','固定','土星（天王星）'],['2月19日','雨水','水','變動','木星（海王星）']];
+const HOUSE=[['自己、外表','命宮'],['錢、財產','財帛'],['兄弟姊妹、溝通','兄弟'],['屋企、根源','田宅'],['仔女、戀愛','子女'],['健康、日常工作','疾厄'],['伴侶、婚姻','夫妻'],['死亡、遺產','—'],['遠行、宗教','遷移'],['事業、名聲','官祿'],['朋友、團體','交友'],['隱藏、潛意識','—']];
+document.getElementById('signTbl').innerHTML=SIGN.map((s,i)=>'<tr><td>'+S[i]+'座</td><td>'+s[0]+'</td><td>'+s[1]+'</td><td>'+s[2]+'</td><td>'+s[3]+'</td><td>'+s[4]+'</td></tr>').join('');
+document.getElementById('houseTbl').innerHTML=HOUSE.map((h,i)=>'<tr><td>第 '+(i+1)+' 宮</td><td>'+h[0]+'</td><td>'+h[1]+'</td></tr>').join('');
+const CITY={hk:['香港',22.32,114.17,8],mo:['澳門',22.2,113.55,8],gz:['廣州',23.13,113.26,8],tp:['台北',25.03,121.57,8],man:['曼徹斯特',53.48,-2.24,0],ldn:['倫敦',51.51,-0.13,0],syd:['悉尼',-33.87,151.21,10],tor:['多倫多',43.65,-79.38,-5]};
+const $=id=>document.getElementById(id);
+$('city').innerHTML=Object.entries(CITY).map(([k,c])=>'<option value="'+k+'">'+c[0]+'</option>').join('');
+$('city').addEventListener('change',()=>{$('tz').value=String(CITY[$('city').value][3]);});
+const r=Math.PI/180,n360=x=>((x%360)+360)%360;
+function jd(y,m,d,h){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+h/24+B-1524.5;}
+function sunLon(J){const T=(J-2451545)/36525;const L0=280.46646+36000.76983*T+0.0003032*T*T,M=357.52911+35999.05029*T-0.0001537*T*T;const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M*r)+(0.019993-0.000101*T)*Math.sin(2*M*r)+0.000289*Math.sin(3*M*r);const O=125.04-1934.136*T;return n360(L0+C-0.00569-0.00478*Math.sin(O*r));}
+function moonLon(J){const d=J-2451545;const L=218.3165+13.17639648*d,D=297.8502+12.19074912*d,M=357.5291+0.98560028*d,Mp=134.9634+13.06499295*d,F=93.2721+13.22935024*d;const s=x=>Math.sin(x*r);return n360(L+6.2886*s(Mp)+1.274*s(2*D-Mp)+0.6583*s(2*D)+0.2136*s(2*Mp)-0.1851*s(M)-0.1143*s(2*F)+0.0588*s(2*D-2*Mp)+0.0572*s(2*D-M-Mp)+0.0533*s(2*D+Mp));}
+function angles(J,lat,lon){const T=(J-2451545)/36525;const ram=n360(280.46061837+360.98564736629*(J-2451545)+0.000387933*T*T+lon);const e=(23.4393-0.013*T)*r,R=ram*r,f=lat*r;return {asc:n360(Math.atan2(Math.cos(R),-(Math.sin(R)*Math.cos(e)+Math.tan(f)*Math.sin(e)))/r),mc:n360(Math.atan2(Math.sin(R),Math.cos(R)*Math.cos(e))/r)};}
+const NY='金火木土金火水土金木水土火木水金火木土金火水土金木水土火木水',JU={水:2,木:3,金:4,土:5,火:6};
+function gzIdx(s,b){for(let n=0;n<60;n++)if(n%10===s&&n%12===b)return n;return 0;}
+function ziwei(ys,lm,ld,hb){const m=Math.abs(lm);const ming=((2+m-1-hb)%12+12)%12,shen=(2+m-1+hb)%12;const st0=((ys%5)*2+2)%10;const stem=b=>(st0+((b-2+12)%12))%10;const el=NY[Math.floor(gzIdx(stem(ming),ming)/2)],k=JU[el];let x=0;while((ld+x)%k)x++;const q=(ld+x)/k;const zw=(((2+q-1+(x%2?-x:x))%12)+12)%12;const tf=((4-zw)%12+12)%12;const pos={};const put=(nm,b)=>{b=((b%12)+12)%12;(pos[b]=pos[b]||[]).push(nm);};put('紫微',zw);put('天機',zw-1);put('太陽',zw-3);put('武曲',zw-4);put('天同',zw-5);put('廉貞',zw-8);['天府','太陰','貪狼','巨門','天相','天梁','七殺'].forEach((nm,i)=>put(nm,tf+i));put('破軍',tf+10);return {ming,shen,el,k,zw,pos,stem};}
+const PAL=['命宮','兄弟','夫妻','子女','財帛','疾厄','遷移','交友','官祿','田宅','福德','父母'];
+const GRID={5:[1,1],6:[1,2],7:[1,3],8:[1,4],4:[2,1],9:[2,4],3:[3,1],10:[3,4],2:[4,1],1:[4,2],0:[4,3],11:[4,4]};
+const ASP=[[0,'合相'],[60,'六分'],[90,'刑'],[120,'拱'],[180,'沖']];
+const P=(cx,cy,rad,phi)=>[cx+rad*Math.cos(phi*r),cy-rad*Math.sin(phi*r)];
+function wedge(cx,cy,r1,r2,a1,a2,fill){const [x1,y1]=P(cx,cy,r1,a1),[x2,y2]=P(cx,cy,r1,a2),[x3,y3]=P(cx,cy,r2,a2),[x4,y4]=P(cx,cy,r2,a1);return '<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+r1+' '+r1+' 0 0 0 '+x2.toFixed(1)+' '+y2.toFixed(1)+' L'+x3.toFixed(1)+' '+y3.toFixed(1)+' A'+r2+' '+r2+' 0 0 1 '+x4.toFixed(1)+' '+y4.toFixed(1)+' Z" fill="'+fill+'" stroke="#3a3048" stroke-width="1"/>';}
+const T=(x,y,s,fill,size,anc)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(anc||'middle')+'" dominant-baseline="central" font-size="'+(size||13)+'" fill="'+fill+'">'+s+'</text>';
+function drawWheel(asc,mc,sun,moon){const cx=170,cy=170,R1=164,R2=130,R3=100;const ph=l=>180+(l-asc);const as=Math.floor(asc/30);let g='';
+for(let i=0;i<12;i++){const a1=ph(i*30),on=i===as;g+=wedge(cx,cy,R1,R2,a1,a1+30,on?'#4a2633':(i%2?'#2a2136':'#211a2b'));const [tx,ty]=P(cx,cy,(R1+R2)/2,a1+15);g+=T(tx,ty,S[i],on?'#ffd0c9':'#efe9f4');g+=wedge(cx,cy,R2,R3,a1,a1+30,'#1b1524');const [hx,hy]=P(cx,cy,(R2+R3)/2,a1+15);g+=T(hx,hy,String(((i-as+12)%12)+1),'#b4a9c3');}
+const [ax,ay]=P(cx,cy,R1,180);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+ax+'" y2="'+ay+'" stroke="#e0574a" stroke-width="2"/>';
+const [mx,my]=P(cx,cy,R1,ph(mc));g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#8fc1e3" stroke-width="1.5" stroke-dasharray="4 3"/>';
+g+='<circle cx="'+cx+'" cy="'+cy+'" r="22" fill="#2a2136" stroke="#3a3048"/>'+T(cx,cy,'你','#efe9f4',14);
+[[sun,'日','#e7c06a','#2a1d05',72],[moon,'月','#cfd3dc','#1d1724',52]].forEach(([l,c,f,tc,rad])=>{const [x,y]=P(cx,cy,rad+R3-100+0,ph(l));g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="12" fill="'+f+'"/>'+T(x,y,c,tc,13);});
+const [lx,ly]=P(cx,cy,R3-8,180);g+=T(lx+2,ly-12,'上升','#ff9b91',13,'start');
+$('wheel').innerHTML=g;}
+function calc(){
+const dv=$('dt').value,tv=$('tm').value;if(!dv||!tv){$('err').textContent='請揀齊出世日期同時間。';return;}$('err').textContent='';
+const [Y,Mo,D]=dv.split('-').map(Number),[h,mi]=tv.split(':').map(Number),tz=+$('tz').value,c=CITY[$('city').value];
+const J=jd(Y,Mo,D,h+mi/60-tz),lam=sunLon(J),mIdx=Math.floor(n360(lam-315)/30);
+let yy=Y;if(Mo<=2&&mIdx>=10)yy=Y-1;
+const yi=((yy-4)%60+60)%60,ys=yi%10,yb=yi%12,ms=(((ys%5)*2+2)+mIdx)%10,mb=(mIdx+2)%12;
+let dd=Date.UTC(Y,Mo-1,D);if(h>=23)dd+=86400000;const nd=Math.round((dd-Date.UTC(2000,0,1))/86400000);
+const di=((54+nd)%60+60)%60,ds=di%10,db=di%12,hb=Math.floor((h+1)/2)%12,hs=((ds%5)*2+hb)%10;
+const cnt={木:0,火:0,土:0,金:0,水:0};[ys,ms,ds,hs].forEach(x=>cnt[GE[x]]++);[yb,mb,db,hb].forEach(x=>cnt[ZE[x]]++);
+const out=[];
+out.push('<div class="card"><h3>八字</h3><div class="pill">'+[['年',ys,yb],['月',ms,mb],['日',ds,db],['時',hs,hb]].map(([l,s,b])=>'<div><small>'+l+'柱</small><b>'+G[s]+Z[b]+'</b></div>').join('')+'</div><p style="margin:0">日主（代表你）：<span class="k">'+G[ds]+GE[ds]+'</span></p><div class="bars">'+Object.keys(cnt).map(e=>'<div class="bar"><span>'+e+'</span><i><span style="width:'+(cnt[e]/8*100)+'%;background:'+EC[e]+'"></span></i><span>'+cnt[e]+'</span></div>').join('')+'</div><p class="small" style="margin:8px 0 0">8 個字嘅五行數量（未計地支藏干）。</p></div>');
+let zwText='',zwShort='';
+if(window.Solar){try{let ms8=Date.UTC(Y,Mo-1,D,h,mi)+(h>=23?86400000:0)-tz*3600000+8*3600000;const t=new Date(ms8);const lu=Solar.fromYmdHms(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),t.getUTCHours(),t.getUTCMinutes(),0).getLunar();const lm=lu.getMonth(),ld=lu.getDay(),lys=G.indexOf(lu.getYearGan()),lyb=Z.indexOf(lu.getYearZhi());
+const zw=ziwei(lys,lm,ld,hb);let cells='';for(let b=0;b<12;b++){const k=((zw.ming-b)%12+12)%12;const st=(zw.pos[b]||[]).join(' ');cells+='<div class="zc'+(b===zw.ming?' ming':'')+'" style="grid-row:'+GRID[b][0]+';grid-column:'+GRID[b][1]+'"><div>'+PAL[k]+(b===zw.shen?' · 身':'')+'</div><div class="b">'+G[zw.stem(b)]+Z[b]+'</div><div class="s">'+(st||'　')+'</div></div>';}
+const mst=(zw.pos[zw.ming]||[]).join('、');zwShort='命宮喺'+Z[zw.ming]+(mst?'（'+mst+'）':'（無主星）');
+cells+='<div class="zcen"><div>農曆'+(lm<0?'閏':'')+Math.abs(lm)+'月'+ld+'日 '+Z[hb]+'時</div><div class="k">'+zw.el+zw.k+'局</div><div>紫微星喺'+Z[zw.zw]+'</div></div>';
+zwText='<div class="card"><h3>紫微斗數</h3><p style="margin:0">命宮喺<span class="k">'+Z[zw.ming]+'</span>，主星：'+(mst||'冇（借對宮）')+'；身宮喺'+Z[zw.shen]+'。</p><div class="zg">'+cells+'</div><p class="small" style="margin:8px 0 0">只排咗 14 粒主星；紅框係命宮。</p></div>';
+var lunarZodiac=SX[lyb];}catch(e){zwText='';}}
+if(!zwText)zwText='<div class="card"><h3>紫微斗數</h3><p style="margin:0">農曆資料載入唔到（要上網先計到），八字同占星照計。</p></div>';
+out.push(zwText);
+const an=angles(J,c[1],c[2]),moon=moonLon(J),as=Math.floor(an.asc/30),sh=k=>((Math.floor(k/30)-as+12)%12)+1;
+let sep=Math.abs(lam-moon);if(sep>180)sep=360-sep;const asp=ASP.find(a=>Math.abs(sep-a[0])<=8);
+out.push('<div class="card"><h3>西洋占星</h3><ul class="list"><li><span>太陽星座</span><span class="k">'+S[Math.floor(lam/30)]+'座 · 第 '+sh(lam)+' 宮</span></li><li><span>月亮星座</span><span>'+S[Math.floor(moon/30)]+'座 · 第 '+sh(moon)+' 宮</span></li><li><span>上升星座</span><span>'+S[as]+'座</span></li><li><span>天頂（MC）</span><span>'+S[Math.floor(an.mc/30)]+'座</span></li><li><span>日月相位</span><span>'+Math.round(sep)+'°'+(asp?' · '+asp[1]:'')+'</span></li></ul><p class="small" style="margin:8px 0 0">星盤圖喺下面「星盤係乜」。月亮一日行大約 13°，近星座交界時可能差一格。</p></div>');
+const lz=typeof lunarZodiac==='string'?lunarZodiac:null;
+out.push('<div class="card"><h3>生肖同人類圖</h3><ul class="list"><li><span>生肖（八字：按立春）</span><span class="k">'+SX[yb]+'</span></li><li><span>生肖（民間：按農曆新年）</span><span>'+(lz||'—')+'</span></li></ul><p style="margin:10px 0 0">'+(lz&&lz!==SX[yb]?'同一個人，兩套規則，兩個生肖。':'呢個時間兩套規則啱啱一樣；1 月尾至 2 月初出世嘅人就未必。')+'</p><p class="small" style="margin:8px 0 0">人類圖要計出世同出世前大約 88 日嗰刻 13 粒天體嘅位置，再換算做易經 64 卦，呢度唔計。</p></div>');
+$('out').innerHTML=out.join('');
+$('sum').textContent='同一刻：八字話你係「'+G[ds]+GE[ds]+'」日主，紫微話你'+(zwShort||'（要農曆資料）')+'，占星話你係'+S[Math.floor(lam/30)]+'座、'+S[as]+'上升。三套講法各講各，冇一套會同另一套核對。';
+drawWheel(an.asc,an.mc,lam,moon);}
+$('f').addEventListener('submit',e=>{e.preventDefault();calc();});
+['dt','tm'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';}));
+{const cx=160,cy=150,R=108;const nodes=['火','土','金','水','木'].map((e,i)=>{const a=(-90+i*72)*r;return [e,cx+R*Math.cos(a),cy+R*Math.sin(a)];});const by=Object.fromEntries(nodes.map(n=>[n[0],n]));
+const line=(a,b,col,dash)=>{const [,x1,y1]=by[a],[,x2,y2]=by[b];const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;const sx=x1+ux*30,sy=y1+uy*30,ex=x2-ux*34,ey=y2-uy*34;const hx=ex-ux*8,hy=ey-uy*8;return '<line x1="'+sx.toFixed(1)+'" y1="'+sy.toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="2"'+(dash?' stroke-dasharray="5 4"':'')+'/><path d="M'+(hx-uy*5).toFixed(1)+' '+(hy+ux*5).toFixed(1)+' L'+ex.toFixed(1)+' '+ey.toFixed(1)+' L'+(hx+uy*5).toFixed(1)+' '+(hy-ux*5).toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="2"/>';};
+let g=[['木','火'],['火','土'],['土','金'],['金','水'],['水','木']].map(p=>line(p[0],p[1],'#7fc8a9')).join('')+[['木','土'],['土','水'],['水','火'],['火','金'],['金','木']].map(p=>line(p[0],p[1],'#ff9b91',1)).join('');
+g+=nodes.map(([e,x,y])=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="26" fill="#f6f0e4"/>'+T(x,y,e,'#1d1724',18)).join('');$('wx').innerHTML=g;}
+{const cx=150,cy=150;const pos=(rad,b)=>[cx-rad*Math.sin(b*r),cy+rad*Math.cos(b*r)];let g='<circle cx="150" cy="150" r="144" fill="#2a2136" stroke="#3a3048"/><circle cx="150" cy="150" r="112" fill="#211a2b" stroke="#3a3048"/><circle cx="150" cy="150" r="72" fill="#2a2136" stroke="#3a3048"/><circle cx="150" cy="150" r="34" fill="#f6f0e4"/>';
+const M24='子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬';for(let i=0;i<24;i++){const b=i*15;const [x,y]=pos(128,b);g+=T(x,y,M24[i],'#efe9f4',13);const [x1,y1]=pos(112,b+7.5),[x2,y2]=pos(144,b+7.5);g+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#3a3048"/>';}
+[['坎','北',0],['艮','東北',45],['震','東',90],['巽','東南',135],['離','南',180],['坤','西南',225],['兌','西',270],['乾','西北',315]].forEach(([t,d,b])=>{const [x,y]=pos(92,b);g+=T(x,y-8,t,'#e7c06a',14)+T(x,y+9,d,'#b4a9c3',13);});
+const [nx,ny]=pos(28,0),[sx,sy]=pos(28,180);g+='<line x1="'+sx+'" y1="'+sy+'" x2="'+nx+'" y2="'+ny+'" stroke="#1d1724" stroke-width="3"/><line x1="150" y1="150" x2="'+nx+'" y2="'+ny+'" stroke="#e0574a" stroke-width="3"/><circle cx="150" cy="150" r="4" fill="#1d1724"/>';$('lp').innerHTML=g;}
+{const STAR=[['一白','人緣、桃花'],['二黑','病符'],['三碧','是非'],['四綠','文昌、讀書'],['五黃','災'],['六白','偏財、權力'],['七赤','破財'],['八白','正財'],['九紫','喜慶']];
+const LAY=['東南','南','西南','東','中','西','東北','北','西北'],PATH=['中','西北','西','東北','南','北','西南','東','東南'];
+const centre=y=>(((2026-y)%9)+9)%9+1;
+const chart=y=>{const c=centre(y),m={};PATH.forEach((p,i)=>{m[p]=((c-1+i)%9)+1;});return m;};
+let yr=2026;const yrs=[];for(let y=2024;y<=2031;y++)yrs.push(y);
+function fs(){$('yrs').innerHTML=yrs.map(y=>'<button type="button" data-y="'+y+'" aria-pressed="'+(y===yr)+'">'+y+'</button>').join('');const m=chart(yr),prev=chart(yr-1);
+$('fs').innerHTML=LAY.map(p=>{const n=m[p],bad=n===5||n===2;return '<div class="'+(bad?'bad':'')+'"><small>'+p+'</small><b>'+n+'</b><small>'+STAR[n-1][0]+'：'+STAR[n-1][1]+'</small></div>';}).join('');
+const f5=o=>Object.keys(o).find(k=>o[k]===5);$('fsnote').textContent='南方喺上面。'+yr+' 年'+STAR[centre(yr)-1][0]+'入中；五黃由 '+(yr-1)+' 年嘅「'+f5(prev)+'」搬咗去「'+f5(m)+'」。紅框係理氣派話要避嘅二黑同五黃。';}
+$('yrs').addEventListener('click',e=>{const b=e.target.closest('button[data-y]');if(!b)return;yr=+b.dataset.y;fs();});fs();}
+{const rows=[['6 老陰（動）',12.5,6.25],['7 少陽',37.5,31.25],['8 少陰',37.5,43.75],['9 老陽（動）',12.5,18.75]];
+$('yao').innerHTML=rows.map(([l,a,b])=>'<div style="font-size:14px;margin-top:4px">'+l+'</div><div class="bar"><span></span><i><span style="width:'+(a*2)+'%;background:#ff8a7a"></span></i><span>'+a+'%</span></div><div class="bar"><span></span><i><span style="width:'+(b*2)+'%;background:#8fc1e3"></span></i><span>'+b+'%</span></div>').join('');}
+{const TL=[
+['約前 1000 年','東','西周《周易》成書，用蓍草占卜。'],
+['前 2 千年','西','巴比倫記錄天象預兆：70 塊泥板、7,000 條。'],
+['前 5 世紀','西','巴比倫將黃道平均切做 12 段；現存最早嘅個人星盤係前 410 年。'],
+['前 2 世紀','西','埃及亞歷山大港：希臘化占星加入上升點同 12 宮。'],
+['約 145 年','西','托勒密寫《Tetrabiblos》，西方占星嘅經典。'],
+['漢','東','京房將干支配入易卦（納甲），係六爻嘅基礎。'],
+['晉','東','郭璞（傳）《葬書》，「風水」一詞出處。'],
+['唐','東','波斯同印度占星傳入，黃道十二宮隋唐已用；李虛中用年月日推命。'],
+['五代至宋','東','徐子平加入時柱、以日干代表自己，成為「子平八字」；陳摶傳為紫微斗數始祖。'],
+['15 世紀','西','意大利：塔羅原本係紙牌遊戲。'],
+['明','東','《淵海子平》《三命通會》成書；《紫微斗數全書》序寫於 1550 年。'],
+['1781 年','西','Court de Gébelin 聲稱塔羅源自古埃及（冇根據）；1789 年 Etteilla 整出第一副專門占卜嘅塔羅。'],
+['清末民初','東','玄空飛星派流行。'],
+['1909 年','西','倫敦出版 Rider–Waite–Smith 塔羅，而家最流行嘅版本。'],
+['1921 年','東','香港黃大仙祠建成。'],
+['1930 年','西','英國報紙出現第一個太陽星座專欄，「星座運程」由此普及。'],
+['1985 年','西','Nature 刊出雙盲測試：占星師配對星盤同性格，結果同亂估冇分別。'],
+['1987 年','西','人類圖出現。'],
+['2024 年','東','三元九運入「九運」，至 2043 年。']];
+$('tl').innerHTML=TL.map(([y,t,s])=>'<li><span class="y">'+y+'</span><span><span class="tag'+(t==='西'?' w':'')+'">'+t+'</span>'+s+'</span></li>').join('');}
+{const EV=[
+['雙盲測試','1985 年 Nature：占星師將星盤配返性格測驗，結果同亂估冇分別。'],
+['Barnum 效應','1949 年 Forer 將同一份「性格分析」派俾全班，平均評分 4.3 / 5。'],
+['龍年 BB','龍年出世嘅人讀大學機會較高，原因係父母期望高、落多咗時間同錢。信咗，就自我實現。'],
+['英國足球','選拔年度 9 月開始，9–11 月出世嘅青訓球員比 6–8 月多大約 3 倍。原因係規則，唔係星。'],
+['睇樣選舉','淨係睇相一秒揀「似有能力」嘅候選人，預中 2004 年 68.8% 參議院選舉。'],
+['引力同光','接生醫生拉 BB 嘅引力大過火星；產房盞燈光過火星大約 1,600 萬倍。'],
+['同一本書，兩種機率','易經銅錢法同蓍草法出到動爻嘅機率唔同，但讀同一本解讀。'],
+['儀式有用','做儀式可以降低焦慮、改善表現，但只係喺高壓力任務先見效。'],
+['擲銀仔','銀仔叫人改變（辭職、分手）嘅，六個月後更開心：人面對人生大決定時太保守。']];
+$('ev').innerHTML=EV.map(([h,p])=>'<div class="card"><h3>'+h+'</h3><p style="margin:0">'+p+'</p></div>').join('');}
+{const BR=[
+['三個 data vendor 報同一隻股收市價，答案唔同 → 你會懷疑個 feed','同一個出世時間，八字、紫微、星座講法唔同'],
+['大市評論「留意經濟數據、注意風險」：講咗等於冇講','12 宮：錢、屋企、健康、感情，人人都在乎，點講都中'],
+['英國稅務年度由 4 月 6 日開始，唔係 1 月 1 日','八字年份由立春開始；生肖仲有兩套規則'],
+['公司改咗業務，但 ticker 冇改','星座個名同天上真正嘅星座錯開咗差唔多一格'],
+['參數多到爆嘅 backtest，點都 fit 到過去','紫微百幾粒星、八字十神神煞：總有一條規則解釋得到'],
+['用舊數據 fit 出嚟嘅指標，市況一變就失效','面相、風水：古代嘅真實相關寫成規則，環境變咗就失效'],
+['每年續訂嘅 data subscription','風水每年重新擺位、化煞'],
+['大行出目標價 → 大家跟住買 → 真係升','龍年 BB：父母信咗 → 落多啲本 → 成績真係好啲'],
+['自己做 PTA vs 盲跟人哋嘅貼士','自己寫諗法再睇牌義 vs 網站話你知答案']];
+$('br').innerHTML=BR.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('');}
+calc();
+}
+</script>
+<div data-fpw-sub></div>
+<script src="../sub.js" defer></script>
+</body>
+</html>
