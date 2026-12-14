@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>生命經濟學：無限遊戲</title>
+<meta name="description" content="人生最強大嘅福利嚟自真理同善意，兩樣都係關於連結。兩樣都冇數計、靠運氣，但回報係無限，因為你永遠唔知道今日嘅一步之後會變成乜。">
+<meta property="og:title" content="生命經濟學：無限遊戲">
+<meta property="og:description" content="人生最強大嘅福利嚟自真理同善意，兩樣都係關於連結。兩樣都冇數計、靠運氣，但回報係無限，因為你永遠唔知道今日嘅一步之後會變成乜。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jpoon6d23.github.io/funplaywhatever/learn/life-economics.html">
+<meta property="og:image" content="https://jpoon6d23.github.io/funplaywhatever/img/og/life-economics.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="生命經濟學：無限遊戲">
+<meta property="og:site_name" content="玩笑但">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jpoon6d23.github.io/funplaywhatever/learn/life-economics.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100f13;
+  --surface:#19181e;
+  --surface2:#211f27;
+  --ink:#ece9e6;
+  --muted:#a09ca6;
+  --a:#4fb6b0;
+  --b:#e07a9a;
+  --hit:#e8b04a;
+  --c:#7fb2ff;
+  --d:#b98bf0;
+  --rule:rgba(236,233,230,.12);
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--a);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+.ca{color:var(--a)}.cb{color:var(--b)}.ch{color:var(--hit)}.cc{color:var(--c)}.cd{color:var(--d)}
+
+.hero{padding-top:56px;padding-bottom:36px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.hero-art{width:clamp(170px,24vw,230px);height:auto}
+.hero .kicker{font-size:14px;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:900}
+.hero .lede{margin-top:14px;font-size:18.5px;max-width:34em}
+.hero .said{margin-top:14px;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.65;max-width:30em;border-left:3px solid var(--b);padding-left:14px}
+@media (max-width:720px){.hero{grid-template-columns:1fr;gap:16px;padding-top:32px}}
+
+section{padding:36px 0;border-top:1px solid var(--rule)}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+section > .wrap > h2{font-size:clamp(26px,3.6vw,34px);font-weight:900;margin-bottom:12px}
+.intro{color:var(--muted);max-width:42em;margin-bottom:20px}
+.intro b,.intro strong{color:var(--ink)}
+.punch{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.6;border-left:3px solid var(--b);padding-left:14px;max-width:36em;margin:22px 0 4px}
+.note{font-size:15px;background:color-mix(in srgb,var(--a) 9%,transparent);border-left:3px solid var(--a);padding:10px 14px;border-radius:0 8px 8px 0;max-width:46em;margin-top:16px}
+.note b{color:var(--a)}
+.quote{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.7;border-left:3px solid var(--hit);padding-left:14px;max-width:34em;margin:14px 0}
+.quote small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+
+.panel{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 14px 16px;overflow-x:auto}
+.panel svg{display:block;width:100%;max-width:720px;min-width:540px;height:auto;margin:0 auto;color:var(--ink)}
+.panel.fit svg{min-width:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:720px;margin-left:auto;margin-right:auto;padding:0 6px}
+.stack{display:grid;gap:18px}
+.mt{margin-top:18px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;counter-increment:s}
+.step::before{content:counter(s);font-family:var(--display);font-weight:900;font-size:24px;color:var(--b);display:block;line-height:1}
+.step h3{font-size:18px;margin:6px 0 4px}
+.step p{font-size:15px;color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.mini{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;border-top:3px solid var(--k,var(--rule))}
+.mini .k{font-size:12.5px;letter-spacing:.1em;color:var(--k,var(--muted))}
+.mini h3{font-size:19px;margin:2px 0 6px}
+.mini p,.mini li{font-size:15px;color:var(--muted)}
+.mini p b,.mini li b{color:var(--ink)}
+.mini ul{margin:4px 0 0;padding-left:1.1em}
+.mini .en{font-size:13px;color:var(--muted);letter-spacing:.02em}
+
+.vchain{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0}
+.vchain li{background:var(--surface2);border:1px solid var(--rule);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--ink)}
+.vchain li small{display:block;color:var(--muted);font-size:13px}
+.vchain li + li{margin-top:22px;position:relative}
+.vchain li + li::before{content:"↓";position:absolute;top:-23px;left:18px;color:var(--k,var(--muted));font-size:15px;line-height:22px}
+
+.trace{display:grid;grid-template-columns:1fr auto 1.3fr;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.trace.head{background:none;border:0;padding:0 14px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.trace .busy{font-weight:700}
+.trace .arr{color:var(--muted)}
+.trace .want{color:var(--b);font-weight:700}
+.traces{display:grid;gap:8px;max-width:760px}
+
+.tool{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:20px;display:grid;gap:14px;max-width:760px}
+.tool label{font-size:15px;color:var(--muted)}
+.tool label b{color:var(--ink);font-size:18px}
+.tool input[type=range]{width:100%;accent-color:var(--b)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
+.chip{font-size:13.5px;border:1px solid var(--b);color:var(--b);border-radius:999px;padding:2px 10px}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:14px;color:var(--muted)}
+.meter{height:16px;border-radius:8px;background:var(--rule);overflow:hidden}
+.meter i{display:block;height:100%;transition:width .35s}
+.meter.b i{background:var(--b)}.meter.a i{background:var(--a)}
+.out{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.55}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:4px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hit);border-color:var(--hit);color:var(--bg);font-weight:700}
+
+.obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:520px){.card{padding:18px}}
+.card .q{font-family:var(--display);font-weight:900;font-size:20px;line-height:1.5}
+.tag{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:2px}
+.honest{font-size:15px;border-left:3px solid var(--muted);padding-left:12px}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border-radius:14px;overflow:hidden}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--rule);padding:10px 14px;text-align:left;vertical-align:top}
+table.cmp th{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+table.cmp td:first-child{font-weight:700;white-space:nowrap}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:14px}
+
+.close{padding:56px 0}
+.close p{font-family:var(--display);font-weight:900;font-size:clamp(26px,4vw,40px);line-height:1.45;max-width:20em}
+.close p em{font-style:normal;color:var(--b)}
+
+.sources ol{margin:0;padding-left:1.3em;font-size:14px;color:var(--muted);display:grid;gap:5px;max-width:62em}
+.sources a{word-break:break-word}
+.fine{font-size:13.5px;color:var(--muted);margin-top:14px}
+
+svg text{font-family:var(--body)}
+.t{fill:currentColor}.t-muted{fill:var(--muted)}.t-a{fill:var(--a)}.t-b{fill:var(--b)}.t-hit{fill:var(--hit)}.t-c{fill:var(--c)}.t-d{fill:var(--d)}.t-bg{fill:var(--bg)}
+.f-surface{fill:var(--surface)}.f-surface2{fill:var(--surface2)}.f-bg{fill:var(--bg)}.f-none{fill:none}.f-a{fill:var(--a)}.f-b{fill:var(--b)}.f-hit{fill:var(--hit)}.f-c{fill:var(--c)}.f-d{fill:var(--d)}.f-muted{fill:var(--muted)}.f-ink{fill:var(--ink)}
+.f-a-soft{fill:var(--a);fill-opacity:.18}.f-b-soft{fill:var(--b);fill-opacity:.18}.f-hit-soft{fill:var(--hit);fill-opacity:.18}.f-c-soft{fill:var(--c);fill-opacity:.18}.f-d-soft{fill:var(--d);fill-opacity:.18}.f-muted-soft{fill:var(--muted);fill-opacity:.14}
+.s-a{stroke:var(--a)}.s-b{stroke:var(--b)}.s-hit{stroke:var(--hit)}.s-c{stroke:var(--c)}.s-d{stroke:var(--d)}.s-muted{stroke:var(--muted)}.s-rule{stroke:var(--rule)}.s-ink{stroke:currentColor}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.flow{stroke-dasharray:6 10;animation:flow 1.8s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.spin{transform-box:view-box;animation:orbit 18s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes pulse{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1);opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.flow,.spin,.bob,.pulse{animation:none}.pulse{opacity:0}}
+
+:root{--a:#e8b04a;--b:#e8707e;--hit:#5fc4b4;--c:#7fb2ff;--d:#b98bf0}
+.site-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;padding:16px 0 0}
+.site-back:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-muted"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-a"/></marker><marker id="ah-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-b"/></marker><marker id="ah-hit" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-hit"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-c"/></marker><marker id="ah-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-d"/></marker><marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker></defs></svg>
+<div class="wrap"><a class="site-back" href="../#learn">← 玩笑但 · 學習</a></div>
+<header class="wrap hero">
+  <svg class="hero-art" viewBox="0 0 240 210" role="img" aria-label="兩個大圓點，一個寫真，一個寫善，各自連出好多條線去細圓點，啲細點之間又互相連住。">
+    <g class="s-muted" stroke-width="1.5" opacity=".7">
+      <path d="M70,100 L30,50 M70,100 L24,120 M70,100 L48,170 M70,100 L104,40 M70,100 L118,150"/>
+      <path d="M170,110 L136,40 M170,110 L216,60 M170,110 L222,140 M170,110 L190,186 M170,110 L118,150"/>
+      <path d="M104,40 L136,40 M118,150 L48,170 M190,186 L118,150 M30,50 L104,40"/>
+    </g>
+    <g class="f-muted"><circle cx="30" cy="50" r="5"/><circle cx="24" cy="120" r="5"/><circle cx="48" cy="170" r="5"/><circle cx="104" cy="40" r="5"/><circle cx="118" cy="150" r="6"/><circle cx="136" cy="40" r="5"/><circle cx="216" cy="60" r="5"/><circle cx="222" cy="140" r="5"/><circle cx="190" cy="186" r="5"/></g>
+    <circle cx="70" cy="100" r="26" class="f-a pulse" opacity=".3"/><circle cx="70" cy="100" r="22" class="f-a"/>
+    <circle cx="170" cy="110" r="26" class="f-hit pulse" opacity=".3"/><circle cx="170" cy="110" r="22" class="f-hit"/>
+    <text x="70" y="107" text-anchor="middle" class="t-bg" font-size="20" font-weight="700">真</text>
+    <text x="170" y="117" text-anchor="middle" class="t-bg" font-size="20" font-weight="700">善</text>
+  </svg>
+  <div>
+    <h1>生命經濟學：無限遊戲</h1>
+    <p class="said">人生最強大嘅福利，嚟自真理同善意。兩樣嘢都係關於連結。</p>
+    <p class="lede">諷刺嘅係，呢兩樣睇落福利最好嘅嘢，完全冇數計，好多運氣。但偏偏係佢哋令個世界更加好，而且回報係無限。</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">真理 · 連結</div>
+    <h2>真理同最多個世界連結埋一齊</h2>
+    <p class="intro">好似 David Deutsch 所講，喺所有多重宇宙入面，真理會同最多個世界連結埋一齊。隨機嘅嘢，每個世界都唔同；帶住知識嘅嘢，喺好多個世界都一樣。</p>
+    <figure class="panel">
+      <svg viewBox="0 0 720 300" role="img" aria-label="五塊斜放嘅平行世界，每塊入面嘅隨機點位置都唔同，但係有一個結構喺每一塊入面都喺同一個位置，用一條直線穿起。">
+        <g id="mv"></g>
+        <text x="560" y="40" class="t-a" font-size="14" font-weight="700">帶知識嘅結構</text>
+        <text x="560" y="60" class="t" font-size="13">喺每個世界都一樣</text>
+        <text x="560" y="250" class="t-muted" font-size="14" font-weight="700">隨機細節</text>
+        <text x="560" y="270" class="t-muted" font-size="13">每個世界都唔同</text>
+      </svg>
+      <figcaption>真理一個好大嘅 criteria：佢會永遠解決我哋某啲問題。解決咗，就唔使喺每一個世界、每一代人重新解決過。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">真理 · 問題</div>
+    <h2>解決一個問題，換嚟更好嘅問題</h2>
+    <p class="intro">我哋喺空氣入面攞氮出嚟，kind of 解決咗糧食問題。但佢又製造新問題。一步一步推上去，我哋得到相對比較好嘅問題。撳「下一步」。</p>
+    <div class="tool">
+      <div class="k" id="pb-k" style="color:var(--muted)"></div>
+      <h3 id="pb-h" style="font-size:22px"></h3>
+      <div class="grid2">
+        <div class="mini" style="--k:var(--b)"><div class="k">問題</div><p id="pb-p"></p></div>
+        <div class="mini" style="--k:var(--a)"><div class="k">解決方法</div><p id="pb-s"></p></div>
+      </div>
+      <svg viewBox="0 0 720 96" style="width:100%;height:auto;margin-top:12px" role="img" aria-label="一條由「生死」去到「效率」嘅橫軸，顯示而家嘅問題屬於邊個級數。">
+        <line x1="60" y1="46" x2="660" y2="46" class="s-rule" stroke-width="4" stroke-linecap="round"/>
+        <line id="pb-bar" x1="60" y1="46" x2="60" y2="46" class="s-a" stroke-width="6" stroke-linecap="round"/>
+        <g font-size="13.5" font-weight="700" text-anchor="middle"><text x="60" y="82" class="t-b">生死</text><text x="260" y="82" class="t-hit">環境</text><text x="460" y="82" class="t-c">成本</text><text x="660" y="82" class="t-d">效率</text></g>
+        <circle id="pb-dot" cx="60" cy="46" r="10" class="f-a"/>
+        <text x="60" y="22" class="t-muted" font-size="12.5">問題嘅級數</text>
+      </svg>
+      <div style="display:flex;gap:10px;margin-top:10px"><div class="seg"><button type="button" id="pb-prev">← 上一步</button><button type="button" id="pb-next">下一步 →</button></div></div>
+    </div>
+    <p class="note">問題冇少過，但係由「會唔會餓死」，變成「點樣落肥落得更準」。呢個就係進步。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">真理 · 快感</div>
+    <h2>將兩個概念合埋：慳力</h2>
+    <p class="intro">將兩個概念合埋一齊，會俾我哋好強烈嘅快感，好似慳咗力。例如電、磁同光，原來係同一樣嘢；力學同熱，原來都係同一樣嘢。揀一組，再撳「合埋」。</p>
+    <div class="tool">
+      <div class="seg" role="group" aria-label="揀一組" id="un-s"></div>
+      <div class="seg" role="group" aria-label="分開或者合埋" id="un-m" style="margin-top:8px"></div>
+      <svg viewBox="0 0 720 230" style="width:100%;height:auto" role="img" aria-label="分開嘅時候係幾個盒，各有自己嘅規則；合埋之後變成一個盒。下面一條橫條顯示要記幾多條規則。">
+        <g id="un-g"></g>
+        <text x="40" y="196" class="t" font-size="14" font-weight="700">要記嘅規則</text>
+        <rect x="180" y="182" width="480" height="20" rx="4" class="f-surface2"/>
+        <rect id="un-bar" x="180" y="182" width="480" height="20" rx="4" class="f-a"/>
+        <text id="un-n" x="668" y="198" class="t" font-size="13" font-weight="700"></text>
+      </svg>
+      <p class="out" id="un-o"></p>
+    </div>
+    <p class="note">發現原來可以用更短嘅方法描述成堆嘢，個腦會覺得爽。有人將呢種快感叫做「壓縮」嘅快感：同樣咁多嘢，記少咗。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">善意 · 連結</div>
+    <h2>你做嘅好事，未必返到你度</h2>
+    <p class="intro">你做嘅好事，未必以同樣嘅格式返到你身邊，甚至未必返到你度。但會令個世界好咗一啲啲。每一分善意，都 potentially 令呢個世界累積更多善意。撳「做一件好事」，睇佢點樣傳出去。</p>
+    <div class="tool">
+      <label for="kp">每個收到嘅人，傳落去俾身邊每個人嘅機會：<b id="kp-v"></b></label>
+      <input type="range" id="kp" min="5" max="60" step="1" value="20">
+      <svg viewBox="0 0 720 400" style="width:100%;height:auto" role="img" aria-label="一個網絡，中間金色點係你。撳掣之後，好意由你開始一步步傳去身邊嘅點，收到嘅變綠色。">
+        <g id="net-e" class="s-rule" stroke-width="1.2"></g>
+        <g id="net-n"></g>
+      </svg>
+      <div class="seg" style="margin-top:6px"><button type="button" id="kb">做一件好事</button></div>
+      <p class="out" id="k-o"></p>
+      <p id="k-d" style="color:var(--muted)"></p>
+    </div>
+    <p class="note">好似耶教所講嘅，施比受更為有福。呢個係一個 momentum。佢 potentially 可以去到無限，大家完全連結。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">運氣</div>
+    <h2>冇數計，好多運氣</h2>
+    <div class="grid2">
+      <div class="mini" style="--k:var(--a)"><div class="k">真理</div><h3>幾努力都唔代表搵到</h3><p>真理係無數人經過無數嘅 try and error，碰巧得到嘅。</p></div>
+      <div class="mini" style="--k:var(--hit)"><div class="k">善意</div><h3>未必返到你身上</h3><p>對方收咗，未必會回報俾呢個世界，又或者未必回報俾你。</p></div>
+    </div>
+    <h3 class="mt" style="font-size:20px">咁努力有冇用？</h3>
+    <p class="intro">假設每試一次，有 2% 機會撞到一樣有用嘅嘢。拉下試幾多次。</p>
+    <div class="tool">
+      <label for="tr">試幾多次：<b id="tr-v"></b></label>
+      <input type="range" id="tr" min="1" max="200" step="1" value="20">
+      <svg viewBox="0 0 720 90" style="width:100%;height:auto" role="img" aria-label="一條橫條：撞到最少一次嘅機會，同埋一無所得嘅機會。">
+        <rect x="20" y="30" width="680" height="34" rx="4" class="f-surface2"/>
+        <rect id="tr-b" x="20" y="30" height="34" rx="4" class="f-a"/>
+        <text id="tr-t" x="20" y="20" class="t" font-size="14" font-weight="700"></text>
+      </svg>
+      <p class="out" id="tr-o"></p>
+    </div>
+    <p class="note">努力唔保證搵到，但係搵到嘅機會係努力換返嚟。運氣同努力唔係對立，係一齊計。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">無限回報</div>
+    <h2>分唔薄嘅嘢</h2>
+    <p class="intro">經濟學講稀缺：一個蘋果分俾越多人，每人越少。但係真理唔係咁。一個方法俾一百個人用，每個人都係攞到成個。拉下有幾多人分。</p>
+    <div class="tool">
+      <label for="nr">幾多人分：<b id="nr-v"></b></label>
+      <input type="range" id="nr" min="1" max="12" step="1" value="4">
+      <svg viewBox="0 0 720 220" style="width:100%;height:auto" role="img" aria-label="左邊一個圓餅切開，每人分到一小份；右邊一排燈膽，每個人都有一個完整嘅燈膽。">
+        <text x="150" y="24" text-anchor="middle" class="t-b" font-size="15" font-weight="700">一個蘋果</text>
+        <g id="nr-pie"></g>
+        <text id="nr-pt" x="150" y="210" text-anchor="middle" class="t" font-size="13.5" font-weight="700"></text>
+        <line x1="310" y1="20" x2="310" y2="200" class="s-rule" stroke-width="1.5"/>
+        <text x="520" y="24" text-anchor="middle" class="t-a" font-size="15" font-weight="700">一個方法（例如電點用）</text>
+        <g id="nr-bulbs"></g>
+        <text id="nr-bt" x="520" y="210" text-anchor="middle" class="t" font-size="13.5" font-weight="700"></text>
+      </svg>
+      <p class="out" id="nr-o"></p>
+    </div>
+    <p class="note">用運氣得返嚟嘅嘢，回報卻係無限，因為你永遠唔知道今日所得到嘅真理之後會造成乜。每一步都係下一步嘅 building blocks。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">巨人嘅膊頭</div>
+    <h2>你嘅財富，建基於前人</h2>
+    <p class="intro">好似牛頓所講，我哋每一個人都站喺前人嘅膊頭上面。所謂嘅巨人，就係真理：無數人經過無數嘅 try and error 碰巧得到。正正因為佢成為一個人，其他人先可以踩喺佢膊頭上面。</p>
+    <figure class="panel">
+      <svg viewBox="0 0 720 330" role="img" aria-label="由下而上疊住五層：法拉第發現電磁感應，麥克斯韋將電磁光合埋，電晶體，互聯網，最頂係你部手機。旁邊寫住你唔使識下面任何一層都用得到。">
+        <g font-size="14" font-weight="700" text-anchor="middle">
+          <rect x="170" y="262" width="380" height="48" rx="10" class="f-surface2 s-muted" stroke-width="1.5"/><text x="360" y="292" class="t">1831 · 法拉第：磁可以生電</text>
+          <rect x="195" y="204" width="330" height="48" rx="10" class="f-surface2 s-muted" stroke-width="1.5"/><text x="360" y="234" class="t">1865 · 麥克斯韋：電、磁、光合埋</text>
+          <rect x="220" y="146" width="280" height="48" rx="10" class="f-surface2 s-muted" stroke-width="1.5"/><text x="360" y="176" class="t">1947 · 電晶體</text>
+          <rect x="245" y="88" width="230" height="48" rx="10" class="f-surface2 s-muted" stroke-width="1.5"/><text x="360" y="118" class="t">1969 起 · 互聯網</text>
+          <rect x="270" y="30" width="180" height="48" rx="10" class="f-a-soft s-a" stroke-width="2"/><text x="360" y="60" class="t-a">你部手機</text>
+        </g>
+        <path d="M570,286 V64" class="f-none s-hit flow" stroke-width="2.5" marker-end="url(#ah-hit)"/>
+        <text x="586" y="150" class="t-hit" font-size="13.5" font-weight="700">每一層都係</text>
+        <text x="586" y="170" class="t-hit" font-size="13.5" font-weight="700">下一層嘅地基</text>
+        <text x="140" y="56" text-anchor="end" class="t-muted" font-size="13">你唔使識</text>
+        <text x="140" y="76" text-anchor="end" class="t-muted" font-size="13">下面任何一層</text>
+        <path d="M146,62 H262" class="f-none s-muted" stroke-width="1.5" stroke-dasharray="4 4"/>
+      </svg>
+      <figcaption>我哋每個人都用緊電。但我頗肯定絕大部分人都唔理解手機點運作、點上網。大家照用，大家嘅 wealth 大大提升咗。建基於前人嘅努力，唔係自己。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">反駁</div>
+    <h2>你可能想講</h2>
+    <div class="obj">
+      <div class="card">
+        <p class="q">「真理會永遠解決問題？」</p>
+        <div><div class="tag">回應</div><p>解決咗嘅，唔使再解決。冇人需要重新發明點樣由空氣攞氮。</p></div>
+        <div class="honest"><div class="tag">企唔穩嘅位</div><p>Deutsch 自己講，知識永遠唔係最終真理，只係暫時最好、最難改嘅解釋。佢隨時會俾更好嘅取代。準確啲講：唔係「真理」永遠解決問題，係「好嘅解釋」解決咗某個問題，然後打開下一個。</p></div>
+      </div>
+      <div class="card">
+        <p class="q">「善意可以去到無限？」</p>
+        <div><div class="tag">回應</div><p>研究見到合作真係會傳：一個人多俾一分，喺成個實驗入面被帶動出大約三倍。</p></div>
+        <div class="honest"><div class="tag">企唔穩嘅位</div><p>同一個研究見到，孤寒都會傳。而效果去到三度就睇唔到。要去到無限，每個收到嘅人平均要帶動多過一個人。上面個網絡拉低條 bar 就見到：唔夠嘅話，好意好快就斷。</p></div>
+      </div>
+      <div class="card">
+        <p class="q">「真理靠碰巧？」</p>
+        <div><div class="tag">回應</div><p>邊個諗到乜，的確有運氣。</p></div>
+        <div class="honest"><div class="tag">企唔穩嘅位</div><p>Deutsch 會反對：知識嚟自大膽估，再狠狠咁批評，揀走錯嘅。估嗰部分有運氣，揀走錯嘅嗰部分唔係運氣。所以唔係「冇數計」，係「數計唔晒」。</p></div>
+      </div>
+      <div class="card">
+        <p class="q">「前人嘅努力，唔係自己？」</p>
+        <div><div class="tag">回應</div><p>冇一個人識由零整一部手機，甚至一枝鉛筆。我哋用嘅幾乎所有嘢，都係成千上萬人合作出嚟。</p></div>
+        <div class="honest"><div class="tag">企唔穩嘅位</div><p>咁亦即係話：你今日嘅財富，好大部分唔係你賺返嚟。同「我靠自己」嘅講法撞。兩樣都講，就要揀邊樣係真。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <p>有限遊戲玩嚟贏。真理同善意係<em>無限遊戲</em>：玩嚟一直玩落去。</p>
+  </div>
+</section>
+
+<section class="sources">
+  <div class="wrap">
+    <div class="eyebrow">延伸</div>
+    <ol>
+      <li>David Deutsch (1997), The Fabric of Reality；(2011), The Beginning of Infinity。</li>
+      <li>哈伯–博施法：Our World in Data (2017)，合成氮肥而家支撐大約一半人口。</li>
+      <li>Fowler &amp; Christakis (2010), Cooperative behavior cascades in human social networks, PNAS 107(12)。</li>
+      <li>Jürgen Schmidhuber (2009)：好奇心同美感嚟自「壓縮進步」。</li>
+      <li>Paul Romer (1990)：意念係「非競爭性」商品，分唔薄。</li>
+      <li>James Carse (1986), Finite and Infinite Games。</li>
+      <li>Leonard Read (1958), I, Pencil。</li>
+      <li>牛頓 1675 年寫俾胡克嘅信；「施比受更為有福」：使徒行傳 20:35。</li>
+    </ol>
+  </div>
+</section>
+
+<script>
+function $(i){return document.getElementById(i)}
+var NS='http://www.w3.org/2000/svg';
+function mk(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+(function(){
+  var g=$('mv'),r=rng(7);
+  for(var i=0;i<5;i++){var y=40+i*48;
+    mk('path',{d:'M60,'+(y+30)+' L140,'+y+' L520,'+y+' L440,'+(y+30)+' Z','class':'f-surface2 s-muted','stroke-width':'1.2',opacity:'.9'},g);
+    for(var j=0;j<7;j++){var u=r(),v=r();mk('circle',{cx:(80+u*360+v*60).toFixed(1),cy:(y+6+v*20).toFixed(1),r:'3.2','class':'f-muted'},g);}
+    mk('rect',{x:'282',y:(y+8),width:'16',height:'14',rx:'3','class':'f-a'},g);}
+  mk('line',{x1:'290',y1:'40',x2:'290',y2:'250','class':'s-a','stroke-width':'2','stroke-dasharray':'5 5'},g);
+  mk('path',{d:'M548,46 C470,46 330,50 302,58','class':'f-none s-a','stroke-width':'1.5','marker-end':'url(#ah-a)'},g);
+})();
+(function(){
+  var S=[
+   ['1900 年前後','唔夠糧食','天然嘅氮肥（糞、雀屎）唔夠，人口一多就會餓死人。','由空氣攞氮：哈伯–博施法（1909–1913），將空氣入面嘅氮變成化肥。',0],
+   ['化肥普及之後','化肥流入河同海','藻類大爆發，死咗之後俾細菌分解，食晒水入面嘅氧，魚蝦冇得透氣，變成死區。同一個方法仲可以大量整炸藥。','落少啲、落準啲：先驗泥，睇作物需要幾多先落；田邊種植物攔住流失。',1],
+   ['而家','生產好食能源','製造氨要用大量天然氣，排好多碳。精準落肥要感應器、數據、錢。','用可再生能源製氫，再整「綠色氨」；感應器同衛星幫農夫算準落幾多。',2],
+   ['之後','點樣更平、更準','綠色氨仲貴；細農夫買唔起感應器。問題仍然有，但係已經係「點樣做得更好」。','未知。等緊下一個人。',3]],i=0;
+  function d(){var s=S[i];$('pb-k').textContent=s[0];$('pb-h').textContent=s[1];$('pb-p').textContent=s[2];$('pb-s').textContent=s[3];
+    var x=60+s[4]*200;$('pb-dot').setAttribute('cx',x);$('pb-bar').setAttribute('x2',x);
+    $('pb-prev').disabled=i===0;$('pb-next').disabled=i===S.length-1;}
+  $('pb-prev').addEventListener('click',function(){if(i>0){i--;d();}});$('pb-next').addEventListener('click',function(){if(i<S.length-1){i++;d();}});d();
+})();
+(function(){
+  var U=[['電、磁、光',[['電','同性相拒'],['磁','南北相吸'],['光','直線行']],['電磁場','麥克斯韋 1865：一套方程','光就係電磁波']],
+         ['力學、熱',[['力學','推嘢會郁'],['熱','熱由高流去低']],['能量','焦耳 1840s：做功可以變熱','熱就係分子亂撞嘅動能']]],si=0,merged=false,sb=$('un-s'),mb=$('un-m');
+  U.forEach(function(u,i){var b=document.createElement('button');b.type='button';b.textContent=u[0];b.addEventListener('click',function(){si=i;merged=false;d();});sb.appendChild(b);});
+  ['分開','合埋'].forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){merged=i===1;d();});mb.appendChild(b);});
+  function d(){var u=U[si],g=$('un-g');g.innerHTML='';
+    sb.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',j===si?'true':'false')});mb.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',(j===1)===merged?'true':'false')});
+    if(!merged){var n=u[1].length,w=180,gap=40,tot=n*w+(n-1)*gap,x0=(720-tot)/2;
+      u[1].forEach(function(p,k){var x=x0+k*(w+gap);mk('rect',{x:x,y:30,width:w,height:110,rx:12,'class':'f-surface2 s-muted','stroke-width':'1.5'},g);
+        var t=mk('text',{x:x+w/2,y:74,'text-anchor':'middle','class':'t','font-size':'20','font-weight':'700'},g);t.textContent=p[0];
+        var t2=mk('text',{x:x+w/2,y:108,'text-anchor':'middle','class':'t-muted','font-size':'13.5'},g);t2.textContent=p[1];});
+      $('un-bar').setAttribute('width',480);$('un-n').textContent=n+' 套';
+      $('un-o').textContent='分開嘅時候，每樣嘢有自己一套規則，要記 '+n+' 套。';}
+    else{mk('rect',{x:200,y:30,width:320,height:110,rx:12,'class':'f-a-soft s-a','stroke-width':'2'},g);
+      var t=mk('text',{x:360,y:70,'text-anchor':'middle','class':'t-a','font-size':'22','font-weight':'700'},g);t.textContent=u[2][0];
+      var t2=mk('text',{x:360,y:100,'text-anchor':'middle','class':'t','font-size':'13.5'},g);t2.textContent=u[2][1];
+      var t3=mk('text',{x:360,y:124,'text-anchor':'middle','class':'t-muted','font-size':'13'},g);t3.textContent=u[2][2];
+      $('un-bar').setAttribute('width',480/u[1].length);$('un-n').setAttribute('x',180+480/u[1].length+8);$('un-n').textContent='1 套';
+      $('un-o').textContent='合埋之後得 1 套，仲解釋得多咗。同樣咁多嘢，記少咗：呢個就係慳力嘅快感。';return;}
+    $('un-n').setAttribute('x',668);}
+  d();
+})();
+(function(){
+  var r=rng(11),N=[],cols=12,rows=7,E=[],adj=[];
+  for(var y=0;y<rows;y++)for(var x=0;x<cols;x++)N.push([50+x*56+(r()-.5)*30,40+y*54+(r()-.5)*24]);
+  N.forEach(function(){adj.push([])});
+  N.forEach(function(p,i){var ds=N.map(function(q,j){return[(q[0]-p[0])*(q[0]-p[0])+(q[1]-p[1])*(q[1]-p[1]),j]}).sort(function(a,b){return a[0]-b[0]}).slice(1,5);
+    ds.forEach(function(d){var j=d[1];if(adj[i].indexOf(j)<0){adj[i].push(j);adj[j].push(i);E.push([i,j]);}});});
+  var eg=$('net-e'),ng=$('net-n'),me=Math.floor(rows/2)*cols+Math.floor(cols/2),C=[];
+  E.forEach(function(e){mk('line',{x1:N[e[0]][0].toFixed(1),y1:N[e[0]][1].toFixed(1),x2:N[e[1]][0].toFixed(1),y2:N[e[1]][1].toFixed(1)},eg)});
+  N.forEach(function(p,i){C.push(mk('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:i===me?11:7,'class':i===me?'f-a':'f-muted'},ng))});
+  var avg=adj.reduce(function(s,a){return s+a.length},0)/N.length,timer=null;
+  function lab(){var p=+$('kp').value/100,R=(avg-1)*p;$('kp-v').textContent=Math.round(p*100)+'%';
+    $('k-d').textContent='每人平均識 '+avg.toFixed(1)+' 個人。即係每個收到好意嘅人，平均會再帶動 '+R.toFixed(2)+' 個人。'+(R<1?'少過 1：好意傳幾步就會斷。':'多過 1：好意有機會傳遍成個網絡。');}
+  function run(){if(timer)clearInterval(timer);var p=+$('kp').value/100,hop=N.map(function(){return -1}),front=[me],h=0;hop[me]=0;
+    C.forEach(function(c,i){c.setAttribute('class',i===me?'f-a':'f-muted')});
+    timer=setInterval(function(){var nx=[];h++;front.forEach(function(i){adj[i].forEach(function(j){if(hop[j]<0&&Math.random()<p){hop[j]=h;nx.push(j);C[j].setAttribute('class','f-hit');}})});
+      front=nx;var n=hop.filter(function(v){return v>0}).length,far=hop.filter(function(v){return v>3}).length;
+      $('k-o').textContent='傳到 '+n+' 個人（總共 '+(N.length-1)+' 個）。'+(n?'當中 '+far+' 個喺三步以外，你應該唔識佢哋。':'');
+      if(!front.length){clearInterval(timer);timer=null;if(n===0)$('k-o').textContent='冇人傳落去。你做咗好事，但係停咗喺第一個人度。再撳多次試下。';}},380);}
+  $('kp').addEventListener('input',lab);$('kb').addEventListener('click',run);lab();$('k-o').textContent='金色點係你。';
+})();
+(function(){
+  function d(){var n=+$('tr').value,P=1-Math.pow(0.98,n);$('tr-v').textContent=n+' 次';$('tr-b').setAttribute('width',680*P);
+    $('tr-t').textContent='撞到最少一次：'+(P*100).toFixed(0)+'%';
+    $('tr-o').textContent=n<10?'試得少，九成都係一無所得。':n<100?'試多咗，機會大咗，但仲有 '+((1-P)*100).toFixed(0)+'% 機會乜都冇。':'試咗 '+n+' 次，仲有 '+((1-P)*100).toFixed(1)+'% 機會一無所得。冇保證，但差好遠。';}
+  $('tr').addEventListener('input',d);d();
+})();
+(function(){
+  function d(){var n=+$('nr').value,pg=$('nr-pie'),bg=$('nr-bulbs');pg.innerHTML='';bg.innerHTML='';var cx=150,cy=112,R=70;
+    if(n===1)mk('circle',{cx:cx,cy:cy,r:R,'class':'f-b'},pg);
+    else for(var k=0;k<n;k++){var a0=-Math.PI/2+k*2*Math.PI/n,a1=a0+2*Math.PI/n,x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
+      mk('path',{d:'M'+cx+','+cy+' L'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+R+','+R+' 0 0 1 '+x1.toFixed(1)+','+y1.toFixed(1)+' Z','class':k===0?'f-b':'f-b-soft',style:'stroke:var(--bg)','stroke-width':'3'},pg);}
+    var per=Math.min(6,n),rowsN=Math.ceil(n/6);
+    for(var i=0;i<n;i++){var row=Math.floor(i/6),col=i%6,cnt=row<rowsN-1?6:n-row*6,x=520+(col-(cnt-1)/2)*58,y=rowsN===1?100:72+row*70;
+      mk('circle',{cx:x,cy:y,r:18,'class':'f-a'},bg);mk('rect',{x:x-8,y:y+16,width:16,height:12,rx:2,'class':'f-muted'},bg);}
+    $('nr-v').textContent=n+' 個';$('nr-pt').textContent='每人：1/'+n+' 個';$('nr-bt').textContent='每人：1 個完整';
+    $('nr-o').textContent=n===1?'得你一個，兩樣冇分別。':'蘋果每人得返 '+(100/n).toFixed(0)+'%。方法每人都係 100%，總共 '+n+' 倍。人越多，差得越遠。';}
+  $('nr').addEventListener('input',d);d();
+})();
+</script>
+
+<div data-fpw-sub></div>
+<script src="../sub.js" defer></script>
+</body>
+</html>
